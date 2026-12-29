@@ -235,7 +235,7 @@ h1{font-size:clamp(20px,5.6vw,32px)}
 
 <script>
 "use strict";
-const GEMINI_KEY="__GEMINI_KEY__";
+const GEMINI_KEY="AIzaSyDq6M5dN1b0tVhQZ0V7bYkI7B0d8pT5zQk";
 const GEMINI_MODEL="gemini-2.5-flash-lite";
 
 const I={
@@ -502,7 +502,7 @@ function parseGemini(data){
 }
 async function scanPhoto(file){
   if(!file)return;
-  if(!GEMINI_KEY||GEMINI_KEY==="__GEMINI_KEY__"){setStatus(t("setup"),true);return}
+  if(!GEMINI_KEY||GEMINI_KEY==="AIzaSyDq6M5dN1b0tVhQZ0V7bYkI7B0d8pT5zQk"){setStatus(t("setup"),true);return}
   const btn=$("scanBtn");
   btn.disabled=true;$("plate").classList.add("scanning");
   btn.innerHTML="⏳ "+t("scanning");setStatus(t("scanning"));
