@@ -508,7 +508,7 @@ function parseGemini(data){
 }
 async function scanPhoto(file){
   if(!file)return;
-  if(!SCAN_URL||SCAN_URL==="https://lose-to-win-scan.ybehar.workers.dev"){setStatus(t("setup"),true);return}
+  if(!SCAN_URL){setStatus(t("setup"),true);return}
   const btn=$("scanBtn");
   btn.disabled=true;$("plate").classList.add("scanning");
   btn.innerHTML="⏳ "+t("scanning");setStatus(t("scanning"));
