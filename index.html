@@ -535,5 +535,5 @@ $("saveBtn").onclick=addToToday;
 setStatus("");
 render();
 </script>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script></body>
 </html>
