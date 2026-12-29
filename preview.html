@@ -1,0 +1,44 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;font-family:-apple-system,system-ui,sans-serif}body{margin:0;background:#e9f6ec;color:#12365d;text-align:center;padding:16px}
+.card{max-width:440px;margin:auto;background:#fff;border-radius:28px;padding:20px;box-shadow:0 12px 35px #12365d22}
+h1{margin:2px;font-size:32px}.sub{color:#24507a;font-weight:750}
+.plate{position:relative;height:220px;border-radius:24px;background:radial-gradient(circle at 50% 55%,#ffe45e 0 34%,#ffc400 35% 43%,#fff3b0 44% 48%,#dff5e9 49%);overflow:hidden;margin:14px 0}
+.food{font-size:88px;line-height:220px}.scan{position:absolute;left:8%;right:8%;height:5px;background:#00c853;border-radius:99px;box-shadow:0 0 18px #00c853;animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:16%}50%{top:84%}}
+.tag{position:absolute;background:#12365dee;color:#fff;padding:6px 10px;border-radius:99px;font-weight:800;font-size:13px}
+.total{font-size:54px;font-weight:950;line-height:1}.range{font-weight:900;color:#e65100}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+button{border:0;border-radius:16px;padding:12px 6px;font-size:15px;font-weight:900;background:#dff5e9;color:#12365d}button.on{background:#12365d;color:#fff}
+.label{font-weight:950;margin-top:14px}.rows{text-align:left}.row{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #e3efe6;font-weight:750}
+.ring{width:118px;height:118px;border-radius:50%;margin:12px auto;background:conic-gradient(#00c853 0 28%,#e3efe6 28% 100%);display:flex;align-items:center;justify-content:center}
+.ring div{width:88px;height:88px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:950}
+.verdict{background:#fff8e1;border-radius:18px;padding:12px;font-weight:850}.foot{margin-top:12px;font-weight:800}
+</style>
+<div class="card">
+<div style="font-size:40px">📸🥗</div><h1>PlateScan AI</h1><div class="sub">Snap plate · dressing · portion · honest calories</div>
+<div class="plate"><div class="scan"></div><div class="food">🥗</div>
+<span class="tag" style="left:10px;top:16px">🥚 Egg</span><span class="tag" style="right:10px;top:54px">🧀 Feta</span>
+<span class="tag" style="left:16px;bottom:16px">🍅 Salad</span><span class="tag" style="right:12px;bottom:16px">🫓 Pita</span></div>
+<div class="total"><span id="total">500</span> cal</div><div class="range">Honest range <span id="range">450–550</span></div>
+<div class="label">1 · Portion?</div>
+<div class="grid" id="portion"><button onclick="setP(this,.6)">Half</button><button class="on" onclick="setP(this,1)">Regular</button><button onclick="setP(this,1.5)">Double-ish</button></div>
+<div class="label">2 · Dressing? Hidden calories</div>
+<div class="grid2" id="dress"><button onclick="setD(this,0)">None</button><button onclick="setD(this,60)">Light +60</button><button class="on" onclick="setD(this,120)">Regular +120</button><button onclick="setD(this,220)">Creamy +220</button></div>
+<div class="label">3 · Optional extras — hidden calories</div>
+<div class="grid2" id="extras">
+<button onclick="toggleX(this,80)">🥛 Skim milk +80</button><button onclick="toggleX(this,150)">🥛 Whole milk +150</button>
+<button onclick="toggleX(this,40)">🌰 Almond milk +40</button><button onclick="toggleX(this,120)">🥣 Oat milk +120</button>
+<button onclick="toggleX(this,16)">🍬 Sugar spoon +16</button><button onclick="toggleX(this,64)">🍯 Honey +64</button>
+<button onclick="toggleX(this,100)">🧈 Butter +100</button><button onclick="toggleX(this,100)">🧀 Cream cheese +100</button>
+</div><div class="rows"><div class="row"><span>Protein</span><span id="protein">18 g</span></div><div class="row"><span>Walk to burn</span><span id="walk">~95 min</span></div></div>
+<div class="ring"><div><span id="ring">500</span><small>of 1,800 today</small></div></div>
+<div class="verdict">✡️ Kosher · 🇹🇷 Turkish foods mode<br>✅ Good lunch. Dressing is where calories hide.</div>
+<div class="foot">Made by Yasef ❤️</div></div>
+<script>
+let portion=1,dress=120,extras=0;
+function calc(){let t=Math.round((380+dress+extras)*portion);total.textContent=t;range.textContent=Math.round(t*.9)+'–'+Math.round(t*1.1);protein.textContent=Math.round(18*portion)+' g';walk.textContent='~'+Math.round(t/5.3)+' min';ring.textContent=t}
+function setP(b,v){portion=v;document.querySelectorAll('#portion button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc()}
+function toggleX(b,v){if(b.classList.contains('on')){extras-=v;b.classList.remove('on')}else{extras+=v;b.classList.add('on')}calc()}
+function setD(b,v){dress=v;document.querySelectorAll('#dress button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc()}
+</script>
