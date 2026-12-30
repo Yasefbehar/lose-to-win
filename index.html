@@ -432,6 +432,11 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
 .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;grid-template-areas:"head head" "plate result" "plate actions" "range save" "tags save" "dish dish" "sections sections" "tip tip" "footer footer"!important}
 .savebtn{white-space:normal!important;font-size:17px!important;line-height:1.25!important;min-height:72px!important;align-self:center!important}
 .scanbtn{height:64px!important;margin-top:12px!important}
+
+.wrap{grid-template-areas:"head head" "plate result" "plate actions" "range save" "tags wrong" "dish dish" "sections sections" "tip tip" "footer footer"!important}
+.fixbtn{grid-area:wrong;width:100%;min-height:72px;border-radius:20px;font-size:18px;font-weight:900;align-self:center}
+.fixbtn:not(.show){display:none!important}
+.savebtn{align-self:center!important;margin-top:0!important}
 </style>
 </head>
 <body>
@@ -461,13 +466,13 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
   <input id="fileInput" type="file" accept="image/*" hidden>
   <div class="note" data-i="note">🍴 One clear photo, whole plate in the picture.</div>
   <div class="status" id="status" role="status" aria-live="polite"></div>
-  <div class="resultcard"><button class="fixbtn" id="fixBtn" type="button"></button>
+  <div class="resultcard">
     <div class="total"><span id="total">—</span> <small data-i="cal">cal</small></div>
     <div class="serving" id="serving"></div>
     <div class="ingredients" id="ingredients"></div>
     <div class="nutrition" id="nutrition"></div>
   </div>
-  <button class="savebtn" id="saveBtn">✓ <span data-i="save">Save to today</span><br><span id="saveTotal">—</span> <span data-i="cal">cal</span></button>
+  <button class="savebtn" id="saveBtn">✓ <span data-i="save">Save to today</span><br><span id="saveTotal">—</span> <span data-i="cal">cal</span></button><button class="fixbtn" id="fixBtn" type="button"></button>
   <nav class="sections" id="sections" aria-label="Meal options"></nav>
   <div class="hiddentip" data-i="hiddenTip">🥄 Hidden calories live in dressing & extras</div>
   <footer>Made by Yasef ❤️</footer>
