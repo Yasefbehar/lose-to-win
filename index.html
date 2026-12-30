@@ -57,7 +57,7 @@ footer{margin-top:auto;padding-top:4px;font-size:13px;font-weight:900}
 .panelhead h2{margin:0;font-size:21px}
 .close{border:0;background:#e9f6ec;color:#173a5e;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:950;cursor:pointer}
 .donebar{width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px;background:#1e7a46;color:#fff;font-size:19px;font-weight:950;cursor:pointer}
-.spoons{display:block;font-size:19px;letter-spacing:1px;margin-top:2px}
+.spoons{display:block;font-size:19px;letter-spacing:1px;margin-top:2px}.spoons.pour{animation:pourtilt .7s ease}@keyframes pourtilt{0%{transform:rotate(0)}35%{transform:rotate(-30deg) translateY(-2px)}70%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
 .spoonback{border:0;background:transparent;font-size:19px;cursor:pointer;padding:2px 4px}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .opts.three{grid-template-columns:repeat(3,1fr)}
@@ -255,7 +255,7 @@ body::before{content:'🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 �
 .opts button:nth-child(4n+3){background:#ffeef3;border-color:#ffc7d6}
 .opts button:nth-child(4n){background:#e2f6ec;border-color:#a9dfc4}
 .opts button.on{background:#1d9e6c;border-color:#1d9e6c;color:#fff}
-.spoonback{background:#fff;border:2px solid #ffc7d6;border-radius:14px;font-size:17px;padding:6px 8px}
+.spoonback{background:#fff1f1;border:2px solid #f0b4b4;border-radius:14px;font-size:14px;font-weight:950;color:#9b2226;padding:8px 10px;cursor:pointer}
 
 .nutrition span{font-size:14px;padding:6px 12px;border-width:2px}
 .nutrition span:nth-child(1){background:#ffeef3;border-color:#ffc7d6}
@@ -273,7 +273,7 @@ button.photolabel{pointer-events:auto;cursor:pointer;font-family:inherit}
 .itemedit .row button{flex:1;border:2px solid #ffd9a8;background:#fff3df;color:#173a5e;border-radius:14px;padding:12px 4px;font-size:16px;font-weight:950;cursor:pointer}
 .itemedit .row button.del{border-color:#f0b4b4;background:#fff1f1;color:#9b2226}
 .itemedit input{width:100%;margin-top:8px;border:2px solid #bcd9ff;border-radius:12px;padding:10px;font-size:16px;font-weight:850;color:#173a5e;text-align:center}
-.photolabel{position:absolute;transform:translate(-50%,-50%);background:#fffffff2;border:2px solid #1d9e6c;color:#173a5e;border-radius:12px;padding:3px 8px;font-size:12.5px;font-weight:950;white-space:nowrap;box-shadow:0 3px 10px rgba(18,54,94,.25)}
+.photolabel{position:absolute;transform:translate(-50%,-50%);background:#fffffff2;border:2px solid #1d9e6c;color:#173a5e;border-radius:12px;padding:3px 8px;font-size:14px;font-weight:950;white-space:nowrap;padding:5px 10px;box-shadow:0 3px 10px rgba(18,54,94,.25)}
 .photolabel b{color:#d35400}
 </style>
 </head>
@@ -489,9 +489,10 @@ function optionButtons(list,current,fn,three=false){
     `<button class="${current===val?"on":""}" onclick="${fn}(${val})">${t(key)}${val>1?"<small>+"+val+" "+t("cal")+"</small>":""}</button>`).join("")+"</div>";
 }
 const ITEMICON={olive:"🫒",avocado:"🥑",grapeseed:"🍇",cookingOil:"🫙",butter:"🧈",margarine:"🧈",ghee:"🫙",schmaltz:"🍗",ranch:"🥗",caesar:"🥗",italian:"🥗",vinaigrette:"🍶",blueCheese:"🧀",mayo:"🫙",acv:"🍎",whiteVinegar:"🍶",balsamic:"🍇",parmesan:"🧀",mozzarella:"🧀",regularCheese:"🧀",creamCheese:"🧀",skim:"🥛",whole:"🥛",almond:"🌰",oat:"🌾",cream:"🍦",halfHalf:"🥛",sugar:"🍬",honey:"🍯",maple:"🍁",jam:"🍓"};
+const COUNTICON={skim:"🥛",whole:"🥛",almond:"🥛",oat:"🥛",cream:"🥛",halfHalf:"🥛",parmesan:"🧀",mozzarella:"🧀",regularCheese:"🧀",creamCheese:"🧀"};
 function itemRows(list){
   return list.map(([key,amts])=>`<div class="itemrow"><b><span style="font-size:24px">${ITEMICON[key]||"🥄"}</span> ${t2(key)}</b><div class="amts">`+
-    amts.map(([label,cal])=>{const n=Math.round((hidden[key+"_"+cal]||0)/cal);return `<button class="${n?"on":""}" onclick="addHidden('${key}',${cal})">${t2(label)}<small>+${cal} ${t("cal")}</small>${n?`<span class="spoons">${"🥄".repeat(Math.min(n,8))}${n>8?" ×"+n:""}</span>`:""}</button>`+(n?`<button class="spoonback" aria-label="take one spoon back" title="Tap to take one spoon back" onclick="removeHidden('${key}',${cal})">↩️🥄</button>`:"")}).join("")+
+    amts.map(([label,cal])=>{const n=Math.round((hidden[key+"_"+cal]||0)/cal);return `<button class="${n?"on":""}" onclick="addHidden('${key}',${cal})">${t2(label)}<small>+${cal} ${t("cal")}</small>${n?`<span class="spoons${window._lastAdd===key?" pour":""}">${COUNTICON[key]||"🥄"} ×${n}</span>`:""}</button>`+(n?`<button class="spoonback" aria-label="take one spoon back" title="Tap to take one spoon back" onclick="removeHidden('${key}',${cal})">${({en:"− Remove 1",tr:"− 1 çıkar",he:"− הסר 1",es:"− Quitar 1"})[lang]||"− Remove 1"}</button>`:"")}).join("")+
     `</div></div>`).join("");
 }
 function renderPanel(z){
@@ -631,7 +632,7 @@ function setPortion(v){portion=v;render()}
 function setPlateSize(v){plateSize=v;render()}
 function setDressTab(v){dressTab=v;render()}
 function setExtrasTab(v){extrasTab=v;render()}
-function addHidden(key,cal){const k=key+"_"+cal;hidden[k]=(hidden[k]||0)+cal;render()}
+function addHidden(key,cal){window._lastAdd=key;setTimeout(()=>window._lastAdd=null,750);const k=key+"_"+cal;hidden[k]=(hidden[k]||0)+cal;render()}
 function removeHidden(key,cal){const k=key+"_"+cal;hidden[k]=(hidden[k]||0)-cal;if(hidden[k]<=0)delete hidden[k];render()}
 function setDrink(v){drink=v;render()}
 function setAte(v){ate=v;render()}
