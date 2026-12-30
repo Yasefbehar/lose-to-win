@@ -408,6 +408,12 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
 .savebtn{align-self:stretch}
 
 .rangeingredients{grid-area:range;text-align:center;align-self:center}.rangeingredients .ingredients{font-size:15px;font-weight:850}
+
+/* batch v15 bigger range save cal */
+.range{font-size:24px!important}
+.savebtn{white-space:nowrap;font-size:clamp(15px,4.4vw,20px)!important;padding:8px 6px!important}
+
+.range{color:#173a5e!important;font-weight:1000!important}
 </style>
 </head>
 <body>
@@ -443,7 +449,7 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
     <div class="ingredients" id="ingredients"></div>
     <div class="nutrition" id="nutrition"></div>
   </div>
-  <button class="savebtn" id="saveBtn">✓ <span data-i="save">Save to today</span> · <span id="saveTotal">—</span></button>
+  <button class="savebtn" id="saveBtn">✓ <span data-i="save">Save to today</span> · <span id="saveTotal">—</span> <span data-i="cal">cal</span></button>
   <nav class="sections" id="sections" aria-label="Meal options"></nav>
   <div class="hiddentip" data-i="hiddenTip">🥄 Hidden calories live in dressing & extras</div>
   <footer>Made by Yasef ❤️</footer>
