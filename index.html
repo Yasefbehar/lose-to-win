@@ -324,7 +324,12 @@ button.photolabel{pointer-events:auto;cursor:pointer;font-family:inherit}
     <h2 id="fixTitle"></h2>
     <div class="fixhint" id="fixHint"></div>
     <div class="fixchips" id="fixChips"></div>
-    <div class="fixhint">System added something? Adjust it yourself:</div>
+    <div class="fixhint">Base total wrong? Adjust any scan:</div>
+<div class="fixchips">
+<button type="button" onclick="removeHidden('base',25)">−25 cal</button><button type="button" onclick="removeHidden('base',10)">−10 cal</button>
+<button type="button" onclick="addHidden('base',10)">+10 cal</button><button type="button" onclick="addHidden('base',25)">+25 cal</button>
+</div>
+<div class="fixhint">System added something? Adjust it yourself:</div>
 <div class="fixchips">
 <button type="button" onclick="removeHidden('sugar',16)">− Sugar spoon</button><button type="button" onclick="addHidden('sugar',16)">+ Sugar spoon 🥄</button>
 <button type="button" onclick="removeHidden('cream',50)">− Cream</button><button type="button" onclick="addHidden('cream',50)">+ Cream 🥛</button>
