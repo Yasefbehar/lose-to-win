@@ -376,6 +376,10 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
 
 /* drag fix v7 */
 .plate.has-photo,.photolabel{touch-action:none!important}
+
+/* label clamp drag v8 */
+.plate img{height:125%;top:-12%}
+.photolabel{width:max-content;max-width:88%}
 </style>
 </head>
 <body>
@@ -573,7 +577,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   $("fixTitle").textContent=ft("title");$("fixHint").textContent=ft("hint");$("fixInput").placeholder=ft("ph");$("fixGo").textContent=ft("go");
   if($("fixChips"))$("fixChips").innerHTML=ft("chips").map((c,i)=>`<button type="button" data-fix="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>recalcDish(ft("chips")[Number(b.dataset.fix)]));
-  $("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${i.x||50}%;top:${i.y||50}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+g\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";
+  $("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(32,Math.min(68,i.x||50))}%;top:${Math.max(28,Math.min(72,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";
   $("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>
     `<span class="tag">${escapeHtml(i.name)} · ${Math.round(num(i.calories))} ${t("cal")}</span>`).join("");
   const z=totals();
