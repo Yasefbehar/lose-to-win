@@ -324,7 +324,13 @@ button.photolabel{pointer-events:auto;cursor:pointer;font-family:inherit}
     <h2 id="fixTitle"></h2>
     <div class="fixhint" id="fixHint"></div>
     <div class="fixchips" id="fixChips"></div>
-    <div class="fixrow"><input id="fixInput" type="text" autocomplete="off"><button id="fixGo" type="button"></button></div>
+    <div class="fixhint">System added something? Adjust it yourself:</div>
+<div class="fixchips">
+<button type="button" onclick="removeHidden('sugar',16)">− Sugar spoon</button><button type="button" onclick="addHidden('sugar',16)">+ Sugar spoon 🥄</button>
+<button type="button" onclick="removeHidden('cream',50)">− Cream</button><button type="button" onclick="addHidden('cream',50)">+ Cream 🥛</button>
+<button type="button" onclick="removeHidden('olive',40)">− Oil spoon</button><button type="button" onclick="addHidden('olive',40)">+ Oil spoon 🫙</button>
+</div>
+<div class="fixrow"><input id="fixInput" type="text" autocomplete="off"><button id="fixGo" type="button"></button></div>
   </section>
 </main>
 
@@ -633,7 +639,7 @@ function setPlateSize(v){plateSize=v;render()}
 function setDressTab(v){dressTab=v;render()}
 function setExtrasTab(v){extrasTab=v;render()}
 function addHidden(key,cal){window._lastAdd=key;setTimeout(()=>window._lastAdd=null,750);const k=key+"_"+cal;hidden[k]=(hidden[k]||0)+cal;render()}
-function removeHidden(key,cal){const k=key+"_"+cal;hidden[k]=(hidden[k]||0)-cal;if(hidden[k]<=0)delete hidden[k];render()}
+function removeHidden(key,cal){const k=key+"_"+cal;hidden[k]=(hidden[k]||0)-cal;if(hidden[k]===0)delete hidden[k];render()}
 function setDrink(v){drink=v;render()}
 function setAte(v){ate=v;render()}
 function addToToday(){
