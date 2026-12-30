@@ -400,6 +400,14 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
 .tags .tag{flex-direction:column;gap:2px;padding:8px 12px}
 .tagcal{font-size:32px;font-weight:950;color:#ffffff;line-height:1}
 .tags .tag>span{font-size:16px;font-weight:900;line-height:1.2}
+
+/* batch v14 range under picture */
+.wrap{grid-template-areas:"head head" "plate result" "plate actions" "range save" "tags save" "dish dish" "sections sections" "tip tip" "footer footer"!important}
+.range{grid-area:range;text-align:center;align-self:center;font-size:18px;font-weight:950}
+.resultcard .total{display:none!important}
+.savebtn{align-self:stretch}
+
+.rangeingredients{grid-area:range;text-align:center;align-self:center}.rangeingredients .ingredients{font-size:15px;font-weight:850}
 </style>
 </head>
 <body>
@@ -414,6 +422,8 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
     <div class="scanner" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="cam"><span data-i="yourPlate">Your plate here</span></div></div>
     <div class="photolabels" id="photolabels"></div><div class="scanline"></div><div class="draghint">↕ Drag photo</div>
   </section>
+  <div class="range"><span id="range">—</span> <span data-i="range">honest range</span></div>
+  
   <div class="tags" id="tags"></div>
   <div class="dishrow"><div class="dish" id="dish">—</div>
   <div class="toprow"><label for="cuisine" data-i="cuisine">What cuisine?</label>
@@ -429,7 +439,6 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
   <div class="status" id="status" role="status" aria-live="polite"></div>
   <div class="resultcard"><button class="fixbtn" id="fixBtn" type="button"></button>
     <div class="total"><span id="total">—</span> <small data-i="cal">cal</small></div>
-    <div class="range"><span id="range">—</span> <span data-i="range">honest range</span></div>
     <div class="serving" id="serving"></div>
     <div class="ingredients" id="ingredients"></div>
     <div class="nutrition" id="nutrition"></div>
