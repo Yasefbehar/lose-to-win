@@ -462,8 +462,9 @@ function optionButtons(list,current,fn,three=false){
   return `<div class="opts${three?" three":""}">`+list.map(([key,val])=>
     `<button class="${current===val?"on":""}" onclick="${fn}(${val})">${t(key)}${val>1?"<small>+"+val+" "+t("cal")+"</small>":""}</button>`).join("")+"</div>";
 }
+const ITEMICON={olive:"🫒",avocado:"🥑",grapeseed:"🍇",cookingOil:"🫙",butter:"🧈",margarine:"🧈",ghee:"🫙",schmaltz:"🍗",ranch:"🥗",caesar:"🥗",italian:"🥗",vinaigrette:"🍶",blueCheese:"🧀",mayo:"🫙",acv:"🍎",whiteVinegar:"🍶",balsamic:"🍇",parmesan:"🧀",mozzarella:"🧀",regularCheese:"🧀",creamCheese:"🧀",skim:"🥛",whole:"🥛",almond:"🌰",oat:"🌾",cream:"🍦",halfHalf:"🥛",sugar:"🍬",honey:"🍯",maple:"🍁",jam:"🍓"};
 function itemRows(list){
-  return list.map(([key,amts])=>`<div class="itemrow"><b>${t2(key)}</b><div class="amts">`+
+  return list.map(([key,amts])=>`<div class="itemrow"><b><span style="font-size:24px">${ITEMICON[key]||"🥄"}</span> ${t2(key)}</b><div class="amts">`+
     amts.map(([label,cal])=>{const n=Math.round((hidden[key+"_"+cal]||0)/cal);return `<button class="${n?"on":""}" onclick="addHidden('${key}',${cal})">${t2(label)}<small>+${cal} ${t("cal")}</small>${n?`<span class="spoons">${"🥄".repeat(Math.min(n,8))}${n>8?" ×"+n:""}</span>`:""}</button>`+(n?`<button class="spoonback" aria-label="take one spoon back" title="Tap to take one spoon back" onclick="removeHidden('${key}',${cal})">↩️🥄</button>`:"")}).join("")+
     `</div></div>`).join("");
 }
