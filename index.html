@@ -563,10 +563,11 @@ async function recalcDish(name){
 
 let editIdx=-1;
 window.editItem=function editItem(idx){editIdx=idx;const i=meal.items[idx];if(!i)return;$("ieName").textContent=i.name;$("ieCal").textContent=Math.round(i.calories)+" cal";$("ieInput").value="";$("itemEdit").classList.add("open");}
-function ieAdjust(f){const i=meal.items[editIdx];if(!i)return;const old=i.calories;i.calories=Math.max(5,Math.round(i.calories*f));meal.total=Math.max(0,meal.total+(i.calories-old));$("ieCal").textContent=i.calories+" cal";try{render();}catch(e){console.error(e);}$("itemEdit").classList.add("open");}
+function ieSync(){const z=totals();$("total").textContent=z.total>0?z.total.toLocaleString():"—";$("saveTotal").textContent=$("total").textContent;$("range").textContent=z.total>0?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";$("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>`<span class="tag">${escapeHtml(i.name)} · ${Math.round(num(i.calories))} ${t("cal")}</span>`).join("");$("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(38,Math.min(62,i.x||50))}%;top:${Math.max(28,Math.min(72,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";}
+function ieAdjust(f){const i=meal.items[editIdx];if(!i)return;const old=i.calories;i.calories=Math.max(5,Math.round(i.calories*f));meal.total=Math.max(0,meal.total+(i.calories-old));$("ieCal").textContent=i.calories+" cal";ieSync();$("itemEdit").classList.add("open");}
 $("ieSmaller").onclick=()=>ieAdjust(.75);
 $("ieBigger").onclick=()=>ieAdjust(1.33);
-$("ieRemove").onclick=()=>{const i=meal.items[editIdx];if(!i){$("itemEdit").classList.remove("open");return;}meal.total=Math.max(0,meal.total-i.calories);meal.items.splice(editIdx,1);editIdx=-1;$("itemEdit").classList.remove("open");try{render();}catch(e){console.error(e);}};
+$("ieRemove").onclick=()=>{const i=meal.items[editIdx];if(i){meal.total=Math.max(0,meal.total-i.calories);meal.items.splice(editIdx,1);}editIdx=-1;$("itemEdit").classList.remove("open");ieSync();};
 $("ieDone").onclick=()=>{const v=$("ieInput").value.trim();if(v&&meal.items[editIdx]){meal.items[editIdx].name=v;} $("itemEdit").classList.remove("open");render();};
 $("fixBtn").onclick=()=>{$("fixPanel").classList.add("open");$("fixInput").value="";};
 $("fixClose").onclick=()=>$("fixPanel").classList.remove("open");
