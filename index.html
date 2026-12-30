@@ -56,7 +56,7 @@ footer{margin-top:auto;padding-top:4px;font-size:13px;font-weight:900}
 .panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .panelhead h2{margin:0;font-size:21px}
 .close{border:0;background:#e9f6ec;color:#173a5e;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:950;cursor:pointer}
-.donebar{width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px;background:#1e7a46;color:#fff;font-size:19px;font-weight:950;cursor:pointer}
+.panelx{margin-left:auto;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#9b2226;font-size:22px;font-weight:950;cursor:pointer;box-shadow:0 1px 4px #0002}.donebar{position:sticky;bottom:8px;width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px;background:#1e7a46;color:#fff;font-size:19px;font-weight:950;cursor:pointer}
 .spoons{display:block;font-size:19px;letter-spacing:1px;margin-top:2px}.spoons.pour{animation:pourtilt .7s ease}@keyframes pourtilt{0%{transform:rotate(0)}35%{transform:rotate(-30deg) translateY(-2px)}70%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
 .spoonback{border:0;background:transparent;font-size:19px;cursor:pointer;padding:2px 4px}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -573,7 +573,7 @@ function renderPanel(z){
       <button class="smallaction" onclick="clearToday()">${t("clearToday")}</button>`;
   }
   p.className="panel open";
-  p.innerHTML=`<div class="panelhead"><h2>${t(openSection)}</h2></div>${body}<button class="donebar" onclick="toggleSection('${openSection}')">✓ ${{en:"Done — back to main",tr:"Bitti — ana sayfaya dön",he:"סיום — חזרה לראשי",es:"Listo — volver"}[lang]||"Done — back to main"}</button>`;
+  p.innerHTML=`<div class="panelhead"><h2>${t(openSection)}</h2><button class="panelx" aria-label="Close" onclick="toggleSection('${openSection}')">✕</button></div>${body}<button class="donebar" onclick="toggleSection('${openSection}')">✓ ${{en:"Done — back to main",tr:"Bitti — ana sayfaya dön",he:"סיום — חזרה לראשי",es:"Listo — volver"}[lang]||"Done — back to main"}</button>`;
   if(openSection==="profile")initWheels();
 }
 const WHEEL_H=50;let wheelTimers={};
