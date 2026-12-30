@@ -201,7 +201,20 @@ h1{font-size:clamp(20px,5.6vw,32px)}
 .hiddentip{padding:7px;font-size:14px}
 footer{margin-top:6px;font-size:14px}
 @media(max-height:760px){.plate{height:23dvh;min-height:160px}}
-body::before{content:'🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 ';position:fixed;inset:-20px;font-size:44px;line-height:1.65;letter-spacing:22px;opacity:.13;pointer-events:none;z-index:0;overflow:hidden;word-break:break-all}body>*{position:relative;z-index:1}</style>
+body::before{content:'🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 🍐 🍅 🥬 🍌 🧅 ';position:fixed;inset:-20px;font-size:44px;line-height:1.65;letter-spacing:22px;opacity:.13;pointer-events:none;z-index:0;overflow:hidden;word-break:break-all}body>*{position:relative;z-index:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.tabs.three{grid-template-columns:repeat(3,1fr)}
+.tabs button{border:2px solid #a9d8ba;background:#f4fbf6;color:#173a5e;border-radius:14px;padding:10px 3px;font-size:15px;font-weight:950;cursor:pointer}
+.tabs button.on{background:#173a5e;color:#fff;border-color:#173a5e}
+.itemrow{border:2px solid #dcefe2;background:#fbfefc;border-radius:16px;padding:8px 9px;margin-bottom:7px;text-align:start}
+.itemrow b{font-size:16px}
+.amts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.amts button{flex:1;border:2px solid #a9d8ba;background:#fff;color:#173a5e;border-radius:12px;padding:8px 2px;font-size:13.5px;font-weight:950;cursor:pointer;min-width:64px}
+.amts button small{display:block;color:#24704a;font-size:11.5px}
+.amts button.on{background:#1d9e6c;color:#fff;border-color:#1d9e6c}
+.amts button.on small{color:#eafff1}
+.tip{font-size:13.5px;font-weight:850;color:#426b8a;margin:2px 0 9px}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -245,22 +258,38 @@ body::before{content:'🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 �
 const SCAN_URL="https://lose-to-win-scan.ybehar.workers.dev";
 
 const I={
-en:{cuisine:"What cuisine?",home:"Home",restaurant:"Restaurant",cal:"cal",range:"honest range",scan:"Scan my plate",scanning:"Scanning…",reset:"Reset",note:"🍴 One clear photo, whole plate in the picture.",portion:"Portion",dressing:"Dressing",extras:"Extras",ate:"Ate",profile:"Profile",save:"Save to today",today:"Today",half:"Half",regular:"Regular",double:"Double-ish",smallPlate:"Small plate",regularPlate:"Regular plate",bigPlate:"Big plate",plateSize:"Plate size",none:"None",light:"Light",creamy:"Creamy",drink:"Drink beside it",water:"Water",seltzer:"Seltzer",soda:"Soda",juice:"Juice",skim:"Skim milk",whole:"Whole milk",almond:"Almond milk",oat:"Oat milk",sugar:"Sugar spoon",honey:"Honey",butter:"Butter",creamCheese:"Cream cheese",quarter:"¼",ateHalf:"Half",threeQuarter:"¾",all:"All of it",man:"Man",woman:"Woman",age:"Age",weight:"Weight",height:"Height",activity:"Activity",goal:"Goal",low:"Low",medium:"Medium",high:"High",lose:"Lose",maintain:"Maintain",gain:"Gain",target:"Daily target",addToday:"Add this meal to Today",clearToday:"Clear today",todayTotal:"Today so far",walk:"Walk to burn",min:"min",protein:"Protein",sugarWord:"Sugar",salt:"Salt",ready:"Tap Scan, then tell me dressing and extras.",done:"Done. Tap Dressing — hidden calories live there.",limit:"Free scan limit is full for now. Try again later — no charge.",error:"Scan did not work. Try one clear photo again.",setup:"Free AI key is not put in yet.",sample:"Sample plate — scan yours.",yourPlate:"Your plate here",savedAuto:"✓ Saved automatically on this phone",hiddenTip:"🥄 Hidden calories live in dressing & extras",added:"Added to Today ✓",close:"Close"},
-tr:{cuisine:"Hangi mutfak?",home:"Ev",restaurant:"Restoran",cal:"kal",range:"dürüst aralık",scan:"Tabağımı tara",scanning:"Taranıyor…",reset:"Sıfırla",note:"🍴 Net bir fotoğraf, tabağın tamamı görünsün.",portion:"Porsiyon",dressing:"Sos",extras:"Ekstralar",ate:"Yedim",profile:"Profil",save:"Bugüne kaydet",today:"Bugün",half:"Yarım",regular:"Normal",double:"Çifte yakın",smallPlate:"Küçük tabak",regularPlate:"Normal tabak",bigPlate:"Büyük tabak",plateSize:"Tabak boyu",none:"Yok",light:"Hafif",creamy:"Kremalı",drink:"Yanında içecek",water:"Su",seltzer:"Maden suyu",soda:"Gazoz",juice:"Meyve suyu",skim:"Yağsız süt",whole:"Tam süt",almond:"Badem sütü",oat:"Yulaf sütü",sugar:"Şeker kaşığı",honey:"Bal",butter:"Tereyağı",creamCheese:"Krem peynir",quarter:"¼",ateHalf:"Yarısı",threeQuarter:"¾",all:"Hepsi",man:"Erkek",woman:"Kadın",age:"Yaş",weight:"Kilo",height:"Boy",activity:"Hareket",goal:"Hedef",low:"Az",medium:"Orta",high:"Çok",lose:"Kilo ver",maintain:"Koru",gain:"Kilo al",target:"Günlük hedef",addToday:"Bu öğünü Bugün'e ekle",clearToday:"Bugünü temizle",todayTotal:"Bugün toplam",walk:"Yakmak için yürü",min:"dk",protein:"Protein",sugarWord:"Şeker",salt:"Tuz",ready:"Tara'ya dokun, sonra sos ve ekstraları söyle.",done:"Bitti. Sos'a dokun — gizli kaloriler orada.",limit:"Ücretsiz tarama sınırı şimdilik dolu. Sonra tekrar dene — ücret yok.",error:"Tarama olmadı. Net bir fotoğrafla tekrar dene.",setup:"Ücretsiz yapay zekâ anahtarı henüz konmadı.",sample:"Örnek tabak — seninkini tara.",yourPlate:"Tabağın burada",savedAuto:"✓ Bu telefonda otomatik kaydedildi",hiddenTip:"🥄 Gizli kaloriler sos ve ekstralarda",added:"Bugün'e eklendi ✓",close:"Kapat"},
-he:{cuisine:"איזה מטבח?",home:"בית",restaurant:"מסעדה",cal:"קל׳",range:"טווח הוגן",scan:"סרקו את הצלחת",scanning:"סורק…",reset:"איפוס",note:"🍴 תמונה אחת ברורה, כל הצלחת בתמונה.",portion:"מנה",dressing:"רוטב",extras:"תוספות",ate:"אכלתי",profile:"פרופיל",save:"שמירה להיום",today:"היום",half:"חצי",regular:"רגיל",double:"כמעט כפול",smallPlate:"צלחת קטנה",regularPlate:"צלחת רגילה",bigPlate:"צלחת גדולה",plateSize:"גודל צלחת",none:"בלי",light:"קל",creamy:"קרמי",drink:"שתייה ליד",water:"מים",seltzer:"סודה",soda:"משקה מוגז",juice:"מיץ",skim:"חלב דל",whole:"חלב מלא",almond:"חלב שקדים",oat:"חלב שיבולת שועל",sugar:"כפית סוכר",honey:"דבש",butter:"חמאה",creamCheese:"גבינת שמנת",quarter:"¼",ateHalf:"חצי",threeQuarter:"¾",all:"הכול",man:"גבר",woman:"אישה",age:"גיל",weight:"משקל",height:"גובה",activity:"פעילות",goal:"מטרה",low:"נמוכה",medium:"בינונית",high:"גבוהה",lose:"לרדת",maintain:"לשמור",gain:"לעלות",target:"יעד יומי",addToday:"הוסיפו ארוחה להיום",clearToday:"נקו את היום",todayTotal:"היום עד כה",walk:"הליכה לשריפה",min:"דק׳",protein:"חלבון",sugarWord:"סוכר",salt:"מלח",ready:"הקישו סריקה, ואז ספרו על רוטב ותוספות.",done:"סיימנו. הקישו רוטב — שם הקלוריות הנסתרות.",limit:"מכסת הסריקה החינמית מלאה כרגע. נסו מאוחר יותר — בלי תשלום.",error:"הסריקה לא עבדה. נסו תמונה ברורה אחת שוב.",setup:"מפתח הבינה החינמי עדיין לא הוכנס.",sample:"צלחת לדוגמה — סרקו את שלכם.",yourPlate:"הצלחת שלכם כאן",savedAuto:"✓ נשמר אוטומטית בטלפון הזה",hiddenTip:"🥄 הקלוריות הנסתרות ברוטב ובתוספות",added:"נוסף להיום ✓",close:"סגירה"},
-es:{cuisine:"¿Qué cocina?",home:"Casa",restaurant:"Restaurante",cal:"cal",range:"rango honesto",scan:"Escanear mi plato",scanning:"Escaneando…",reset:"Reiniciar",note:"🍴 Una foto clara, todo el plato en la foto.",portion:"Porción",dressing:"Aderezo",extras:"Extras",ate:"Comí",profile:"Perfil",save:"Guardar en hoy",today:"Hoy",half:"Mitad",regular:"Regular",double:"Casi doble",smallPlate:"Plato pequeño",regularPlate:"Plato regular",bigPlate:"Plato grande",plateSize:"Tamaño del plato",none:"Nada",light:"Ligero",creamy:"Cremoso",drink:"Bebida al lado",water:"Agua",seltzer:"Agua con gas",soda:"Refresco",juice:"Jugo",skim:"Leche descremada",whole:"Leche entera",almond:"Leche de almendra",oat:"Leche de avena",sugar:"Cucharada de azúcar",honey:"Miel",butter:"Mantequilla",creamCheese:"Queso crema",quarter:"¼",ateHalf:"La mitad",threeQuarter:"¾",all:"Todo",man:"Hombre",woman:"Mujer",age:"Edad",weight:"Peso",height:"Altura",activity:"Actividad",goal:"Meta",low:"Baja",medium:"Media",high:"Alta",lose:"Bajar",maintain:"Mantener",gain:"Subir",target:"Meta diaria",addToday:"Añadir esta comida a Hoy",clearToday:"Borrar hoy",todayTotal:"Hoy hasta ahora",walk:"Camina para quemar",min:"min",protein:"Proteína",sugarWord:"Azúcar",salt:"Sal",ready:"Toca Escanear y dime aderezo y extras.",done:"Listo. Toca Aderezo: ahí viven las calorías ocultas.",limit:"El límite gratis está lleno por ahora. Intenta luego, sin costo.",error:"El escaneo no funcionó. Prueba una foto clara otra vez.",setup:"La clave gratis de IA aún no está puesta.",sample:"Plato de ejemplo: escanea el tuyo.",yourPlate:"Tu plato aquí",savedAuto:"✓ Guardado automáticamente en este teléfono",hiddenTip:"🥄 Las calorías ocultas viven en aderezo y extras",added:"Añadido a Hoy ✓",close:"Cerrar"}
+en:{cuisine:"What cuisine?",home:"Home",restaurant:"Restaurant",cal:"cal",range:"honest range",scan:"Scan my plate",scanning:"Scanning…",reset:"Reset",note:"🍴 One clear photo, whole plate in the picture.",portion:"Portion",dressing:"Cooking & Dressing",extras:"Extras",ate:"Ate",profile:"Profile",save:"Save to today",today:"Today",half:"Half",regular:"Regular",double:"Double-ish",smallPlate:"Small plate",regularPlate:"Regular plate",bigPlate:"Big plate",plateSize:"Plate size",none:"None",light:"Light",creamy:"Creamy",drink:"Drink beside it",water:"Water",seltzer:"Seltzer",soda:"Soda",juice:"Juice",skim:"Skim milk",whole:"Whole milk",almond:"Almond milk",oat:"Oat milk",sugar:"Sugar spoon",honey:"Honey",butter:"Butter",creamCheese:"Cream cheese",quarter:"¼",ateHalf:"Half",threeQuarter:"¾",all:"All of it",man:"Man",woman:"Woman",age:"Age",weight:"Weight",height:"Height",activity:"Activity",goal:"Goal",low:"Low",medium:"Medium",high:"High",lose:"Lose",maintain:"Maintain",gain:"Gain",target:"Daily target",addToday:"Add this meal to Today",clearToday:"Clear today",todayTotal:"Today so far",walk:"Walk to burn",min:"min",protein:"Protein",sugarWord:"Sugar",salt:"Salt",ready:"Tap Scan, then tell me dressing and extras.",done:"Done. Tap Dressing — hidden calories live there.",limit:"Free scan limit is full for now. Try again later — no charge.",error:"Scan did not work. Try one clear photo again.",setup:"Free AI key is not put in yet.",sample:"Sample plate — scan yours.",yourPlate:"Your plate here",savedAuto:"✓ Saved automatically on this phone",hiddenTip:"🥄 Hidden calories live in dressing & extras",added:"Added to Today ✓",close:"Close"},
+tr:{cuisine:"Hangi mutfak?",home:"Ev",restaurant:"Restoran",cal:"kal",range:"dürüst aralık",scan:"Tabağımı tara",scanning:"Taranıyor…",reset:"Sıfırla",note:"🍴 Net bir fotoğraf, tabağın tamamı görünsün.",portion:"Porsiyon",dressing:"Yağ & Sos",extras:"Ekstralar",ate:"Yedim",profile:"Profil",save:"Bugüne kaydet",today:"Bugün",half:"Yarım",regular:"Normal",double:"Çifte yakın",smallPlate:"Küçük tabak",regularPlate:"Normal tabak",bigPlate:"Büyük tabak",plateSize:"Tabak boyu",none:"Yok",light:"Hafif",creamy:"Kremalı",drink:"Yanında içecek",water:"Su",seltzer:"Maden suyu",soda:"Gazoz",juice:"Meyve suyu",skim:"Yağsız süt",whole:"Tam süt",almond:"Badem sütü",oat:"Yulaf sütü",sugar:"Şeker kaşığı",honey:"Bal",butter:"Tereyağı",creamCheese:"Krem peynir",quarter:"¼",ateHalf:"Yarısı",threeQuarter:"¾",all:"Hepsi",man:"Erkek",woman:"Kadın",age:"Yaş",weight:"Kilo",height:"Boy",activity:"Hareket",goal:"Hedef",low:"Az",medium:"Orta",high:"Çok",lose:"Kilo ver",maintain:"Koru",gain:"Kilo al",target:"Günlük hedef",addToday:"Bu öğünü Bugün'e ekle",clearToday:"Bugünü temizle",todayTotal:"Bugün toplam",walk:"Yakmak için yürü",min:"dk",protein:"Protein",sugarWord:"Şeker",salt:"Tuz",ready:"Tara'ya dokun, sonra sos ve ekstraları söyle.",done:"Bitti. Sos'a dokun — gizli kaloriler orada.",limit:"Ücretsiz tarama sınırı şimdilik dolu. Sonra tekrar dene — ücret yok.",error:"Tarama olmadı. Net bir fotoğrafla tekrar dene.",setup:"Ücretsiz yapay zekâ anahtarı henüz konmadı.",sample:"Örnek tabak — seninkini tara.",yourPlate:"Tabağın burada",savedAuto:"✓ Bu telefonda otomatik kaydedildi",hiddenTip:"🥄 Gizli kaloriler sos ve ekstralarda",added:"Bugün'e eklendi ✓",close:"Kapat"},
+he:{cuisine:"איזה מטבח?",home:"בית",restaurant:"מסעדה",cal:"קל׳",range:"טווח הוגן",scan:"סרקו את הצלחת",scanning:"סורק…",reset:"איפוס",note:"🍴 תמונה אחת ברורה, כל הצלחת בתמונה.",portion:"מנה",dressing:"שמן ורוטב",extras:"תוספות",ate:"אכלתי",profile:"פרופיל",save:"שמירה להיום",today:"היום",half:"חצי",regular:"רגיל",double:"כמעט כפול",smallPlate:"צלחת קטנה",regularPlate:"צלחת רגילה",bigPlate:"צלחת גדולה",plateSize:"גודל צלחת",none:"בלי",light:"קל",creamy:"קרמי",drink:"שתייה ליד",water:"מים",seltzer:"סודה",soda:"משקה מוגז",juice:"מיץ",skim:"חלב דל",whole:"חלב מלא",almond:"חלב שקדים",oat:"חלב שיבולת שועל",sugar:"כפית סוכר",honey:"דבש",butter:"חמאה",creamCheese:"גבינת שמנת",quarter:"¼",ateHalf:"חצי",threeQuarter:"¾",all:"הכול",man:"גבר",woman:"אישה",age:"גיל",weight:"משקל",height:"גובה",activity:"פעילות",goal:"מטרה",low:"נמוכה",medium:"בינונית",high:"גבוהה",lose:"לרדת",maintain:"לשמור",gain:"לעלות",target:"יעד יומי",addToday:"הוסיפו ארוחה להיום",clearToday:"נקו את היום",todayTotal:"היום עד כה",walk:"הליכה לשריפה",min:"דק׳",protein:"חלבון",sugarWord:"סוכר",salt:"מלח",ready:"הקישו סריקה, ואז ספרו על רוטב ותוספות.",done:"סיימנו. הקישו רוטב — שם הקלוריות הנסתרות.",limit:"מכסת הסריקה החינמית מלאה כרגע. נסו מאוחר יותר — בלי תשלום.",error:"הסריקה לא עבדה. נסו תמונה ברורה אחת שוב.",setup:"מפתח הבינה החינמי עדיין לא הוכנס.",sample:"צלחת לדוגמה — סרקו את שלכם.",yourPlate:"הצלחת שלכם כאן",savedAuto:"✓ נשמר אוטומטית בטלפון הזה",hiddenTip:"🥄 הקלוריות הנסתרות ברוטב ובתוספות",added:"נוסף להיום ✓",close:"סגירה"},
+es:{cuisine:"¿Qué cocina?",home:"Casa",restaurant:"Restaurante",cal:"cal",range:"rango honesto",scan:"Escanear mi plato",scanning:"Escaneando…",reset:"Reiniciar",note:"🍴 Una foto clara, todo el plato en la foto.",portion:"Porción",dressing:"Aceite y aderezo",extras:"Extras",ate:"Comí",profile:"Perfil",save:"Guardar en hoy",today:"Hoy",half:"Mitad",regular:"Regular",double:"Casi doble",smallPlate:"Plato pequeño",regularPlate:"Plato regular",bigPlate:"Plato grande",plateSize:"Tamaño del plato",none:"Nada",light:"Ligero",creamy:"Cremoso",drink:"Bebida al lado",water:"Agua",seltzer:"Agua con gas",soda:"Refresco",juice:"Jugo",skim:"Leche descremada",whole:"Leche entera",almond:"Leche de almendra",oat:"Leche de avena",sugar:"Cucharada de azúcar",honey:"Miel",butter:"Mantequilla",creamCheese:"Queso crema",quarter:"¼",ateHalf:"La mitad",threeQuarter:"¾",all:"Todo",man:"Hombre",woman:"Mujer",age:"Edad",weight:"Peso",height:"Altura",activity:"Actividad",goal:"Meta",low:"Baja",medium:"Media",high:"Alta",lose:"Bajar",maintain:"Mantener",gain:"Subir",target:"Meta diaria",addToday:"Añadir esta comida a Hoy",clearToday:"Borrar hoy",todayTotal:"Hoy hasta ahora",walk:"Camina para quemar",min:"min",protein:"Proteína",sugarWord:"Azúcar",salt:"Sal",ready:"Toca Escanear y dime aderezo y extras.",done:"Listo. Toca Aderezo: ahí viven las calorías ocultas.",limit:"El límite gratis está lleno por ahora. Intenta luego, sin costo.",error:"El escaneo no funcionó. Prueba una foto clara otra vez.",setup:"La clave gratis de IA aún no está puesta.",sample:"Plato de ejemplo: escanea el tuyo.",yourPlate:"Tu plato aquí",savedAuto:"✓ Guardado automáticamente en este teléfono",hiddenTip:"🥄 Las calorías ocultas viven en aderezo y extras",added:"Añadido a Hoy ✓",close:"Cerrar"}
 };
 
 const SAMPLE={dish:"",items:[],total:0,protein:0,sugar:0,salt:0};
-const EXTRAS=[["skim",80],["whole",150],["almond",40],["oat",120],["sugar",16],["honey",64],["butter",100],["creamCheese",100]];
+
+const L2={
+en:{oilsButter:"🍳 Oils & Butter",dressVinegar:"🥗 Dressing & Vinegar",cheese:"🧀 Cheese",milkCream:"🥛 Milk & Cream",sweet:"🍯 Sweeteners",olive:"Olive oil",avocado:"Avocado oil",grapeseed:"Grapeseed oil",cookingOil:"Cooking oil",margarine:"Margarine",ghee:"Ghee",schmaltz:"Schmaltz / fat",ranch:"Ranch",caesar:"Caesar",italian:"Italian dressing",vinaigrette:"Vinaigrette",blueCheese:"Blue cheese dressing",mayo:"Mayonnaise",acv:"Apple cider vinegar",whiteVinegar:"White vinegar",balsamic:"Balsamic vinegar",parmesan:"Grated Parmesan",mozzarella:"Mozzarella",regularCheese:"Regular cheese",cream:"Cream",halfHalf:"Half & half",maple:"Maple syrup",jam:"Jam",tsp:"1 tsp",tbsp:"1 Tbsp",tbsp2:"2 Tbsp",tbsp3:"3 Tbsp",slice:"1 slice",cup14:"¼ cup",cup12:"½ cup",cup1:"1 cup",eggTip:"🍆 Eggplant soaks up oil — count every spoon.",tapAgain:"Tap again to remove."},
+tr:{oilsButter:"🍳 Yağ & Tereyağı",dressVinegar:"🥗 Sos & Sirke",cheese:"🧀 Peynir",milkCream:"🥛 Süt & Krema",sweet:"🍯 Tatlılar",olive:"Zeytinyağı",avocado:"Avokado yağı",grapeseed:"Üzüm çekirdeği yağı",cookingOil:"Yemeklik yağ",margarine:"Margarin",ghee:"Sade yağ",schmaltz:"Tavuk yağı",ranch:"Ranch sos",caesar:"Sezar sos",italian:"İtalyan sos",vinaigrette:"Vinegret",blueCheese:"Mavi peynir sosu",mayo:"Mayonez",acv:"Elma sirkesi",whiteVinegar:"Beyaz sirke",balsamic:"Balzamik sirke",parmesan:"Rendelenmiş Parmesan",mozzarella:"Mozzarella",regularCheese:"Normal peynir",cream:"Krema",halfHalf:"Sütlü krema",maple:"Akçaağaç şurubu",jam:"Reçel",tsp:"1 çay kaşığı",tbsp:"1 yemek kaşığı",tbsp2:"2 yemek kaşığı",tbsp3:"3 yemek kaşığı",slice:"1 dilim",cup14:"¼ bardak",cup12:"½ bardak",cup1:"1 bardak",eggTip:"🍆 Patlıcan yağı emer — her kaşığı say.",tapAgain:"Kaldırmak için tekrar dokun."},
+he:{oilsButter:"🍳 שמן וחמאה",dressVinegar:"🥗 רוטב וחומץ",cheese:"🧀 גבינה",milkCream:"🥛 חלב ושמנת",sweet:"🍯 ממתיקים",olive:"שמן זית",avocado:"שמן אבוקדו",grapeseed:"שמן זרעי ענבים",cookingOil:"שמן בישול",margarine:"מרגרינה",ghee:"גהי",schmaltz:"שמאלץ / שומן",ranch:"רוטב ראנץ׳",caesar:"רוטב קיסר",italian:"רוטב איטלקי",vinaigrette:"ויניגרט",blueCheese:"רוטב גבינה כחולה",mayo:"מיונז",acv:"חומץ תפוחים",whiteVinegar:"חומץ לבן",balsamic:"חומץ בלסמי",parmesan:"פרמזן מגורר",mozzarella:"מוצרלה",regularCheese:"גבינה רגילה",cream:"שמנת",halfHalf:"חצי חלב חצי שמנת",maple:"סירופ מייפל",jam:"ריבה",tsp:"1 כפית",tbsp:"1 כף",tbsp2:"2 כפות",tbsp3:"3 כפות",slice:"1 פרוסה",cup14:"¼ כוס",cup12:"½ כוס",cup1:"1 כוס",eggTip:"🍆 חציל סופג שמן — ספרו כל כף.",tapAgain:"הקישו שוב להסרה."},
+es:{oilsButter:"🍳 Aceites y mantequilla",dressVinegar:"🥗 Aderezo y vinagre",cheese:"🧀 Queso",milkCream:"🥛 Leche y crema",sweet:"🍯 Dulces",olive:"Aceite de oliva",avocado:"Aceite de aguacate",grapeseed:"Aceite de semilla de uva",cookingOil:"Aceite de cocina",margarine:"Margarina",ghee:"Ghee",schmaltz:"Grasa / schmaltz",ranch:"Ranch",caesar:"César",italian:"Aderezo italiano",vinaigrette:"Vinagreta",blueCheese:"Aderezo de queso azul",mayo:"Mayonesa",acv:"Vinagre de manzana",whiteVinegar:"Vinagre blanco",balsamic:"Vinagre balsámico",parmesan:"Parmesano rallado",mozzarella:"Mozzarella",regularCheese:"Queso regular",cream:"Crema",halfHalf:"Mitad leche mitad crema",maple:"Jarabe de arce",jam:"Mermelada",tsp:"1 cdta",tbsp:"1 cda",tbsp2:"2 cdas",tbsp3:"3 cdas",slice:"1 rebanada",cup14:"¼ taza",cup12:"½ taza",cup1:"1 taza",eggTip:"🍆 La berenjena absorbe aceite: cuenta cada cucharada.",tapAgain:"Toca otra vez para quitar."}
+};
+const t2=k=>(L2[lang]&&L2[lang][k])||L2.en[k]||t(k);
+// [key, [[amountLabelKey, calories],...]]  calories are honest approximations
+const oilAmts=c=>[["tsp",Math.round(c/3)],["tbsp",c],["tbsp2",c*2],["tbsp3",c*3]];
+const dressAmts=c=>[["tbsp",Math.round(c/2)],["tbsp2",c]];
+const OILS=[["olive",oilAmts(120)],["avocado",oilAmts(120)],["grapeseed",oilAmts(120)],["cookingOil",oilAmts(120)],["butter",oilAmts(100)],["margarine",oilAmts(100)],["ghee",oilAmts(120)],["schmaltz",oilAmts(115)]];
+const DRESSINGS=[["ranch",dressAmts(140)],["caesar",dressAmts(160)],["italian",dressAmts(90)],["vinaigrette",dressAmts(90)],["blueCheese",dressAmts(150)],["mayo",dressAmts(190)],["acv",[["tbsp",3],["tbsp2",6]]],["whiteVinegar",[["tbsp",3],["tbsp2",6]]],["balsamic",[["tbsp",14],["tbsp2",28]]]];
+const CHEESES=[["parmesan",[["tbsp",22],["tbsp2",44],["tbsp3",66]]],["mozzarella",[["slice",80],["cup14",85],["cup12",170]]],["regularCheese",[["slice",110],["cup14",110],["cup12",220]]],["creamCheese",[["tbsp",50],["tbsp2",100]]]];
+const MILKS=[["skim",[["cup12",40],["cup1",80]]],["whole",[["cup12",75],["cup1",150]]],["almond",[["cup12",20],["cup1",40]]],["oat",[["cup12",60],["cup1",120]]],["cream",[["tbsp",50],["tbsp2",100]]],["halfHalf",[["tbsp",20],["tbsp2",40]]]];
+const SWEETS=[["sugar",[["tsp",16],["tbsp",48]]],["honey",[["tsp",21],["tbsp",64]]],["maple",[["tbsp",52],["tbsp2",104]]],["jam",[["tbsp",50],["tbsp2",100]]]];
+
 const DRINKS=[["water",0],["seltzer",0],["soda",140],["juice",120]];
 const SECTIONS=[["portion","🍽️"],["dressing","🥄"],["extras","➕"],["ate","😋"],["profile","👤"],["today","📅"]];
 
 let lang=localStorage.getItem("ltw-lang")||"en";
 if(!I[lang])lang="en";
 let meal=JSON.parse(JSON.stringify(SAMPLE));
-let portion=1,plateSize=1,dressing=0,ate=1,drink=0,place="home",openSection="";
-let extras=new Set();
+let portion=1,plateSize=1,ate=1,drink=0,place="home",openSection="";
+let hidden={},dressTab="oils",extrasTab="cheese";
 let profile=Object.assign({sex:"man",age:60,weight:180,weightUnit:"lb",height:68,heightUnit:"in",activity:"medium",goal:"lose"},
   JSON.parse(localStorage.getItem("ltw-profile")||"{}"));
 let todayData=JSON.parse(localStorage.getItem("ltw-today")||"{}");
@@ -272,8 +301,8 @@ const round5=n=>Math.max(0,Math.round(n/5)*5);
 const num=(v,d=0)=>{const n=Number(String(v??"").replace(/[^0-9.\-]/g,""));return Number.isFinite(n)?n:d};
 
 function totals(){
-  const extraCal=[...extras].reduce((s,v)=>s+v,0);
-  const total=Math.round((meal.total*portion*plateSize+dressing+extraCal+drink)*ate);
+  const extraCal=Object.values(hidden).reduce((s,v)=>s+v,0);
+  const total=Math.round((meal.total*portion*plateSize+extraCal+drink)*ate);
   const spread=place==="restaurant"?.20:.125;
   return{total,lo:round5(total*(1-spread)),hi:round5(total*(1+spread)),
     protein:Math.round(meal.protein*portion*plateSize*ate),
@@ -318,6 +347,11 @@ function optionButtons(list,current,fn,three=false){
   return `<div class="opts${three?" three":""}">`+list.map(([key,val])=>
     `<button class="${current===val?"on":""}" onclick="${fn}(${val})">${t(key)}${val>1?"<small>+"+val+" "+t("cal")+"</small>":""}</button>`).join("")+"</div>";
 }
+function itemRows(list){
+  return list.map(([key,amts])=>`<div class="itemrow"><b>${t2(key)}</b><div class="amts">`+
+    amts.map(([label,cal])=>`<button class="${hidden[key]===cal?"on":""}" onclick="toggleHidden('${key}',${cal})">${t2(label)}<small>+${cal} ${t("cal")}</small></button>`).join("")+
+    `</div></div>`).join("");
+}
 function renderPanel(z){
   const p=$("panel");
   if(!openSection){p.className="panel";p.innerHTML="";return}
@@ -327,10 +361,12 @@ function renderPanel(z){
       `<h3>${t("plateSize")}</h3>`+
       optionButtons([["smallPlate",.85],["regularPlate",1],["bigPlate",1.2]],plateSize,"setPlateSize",true);
   }else if(openSection==="dressing"){
-    body=optionButtons([["none",0],["light",60],["regular",120],["creamy",220]],dressing,"setDressing");
+    body=`<div class="tabs"><button class="${dressTab==="oils"?"on":""}" onclick="setDressTab('oils')">${t2("oilsButter")}</button><button class="${dressTab==="dress"?"on":""}" onclick="setDressTab('dress')">${t2("dressVinegar")}</button></div>`+
+      (dressTab==="oils"?`<div class="tip">${t2("eggTip")}</div>`+itemRows(OILS):itemRows(DRESSINGS))+
+      `<div class="tip">${t2("tapAgain")}</div>`;
   }else if(openSection==="extras"){
-    body=`<div class="opts">`+EXTRAS.map(([key,val])=>
-      `<button class="${extras.has(val)?"on":""}" onclick="toggleExtra(${val})">${t(key)}<small>+${val} ${t("cal")}</small></button>`).join("")+"</div>"+
+    body=`<div class="tabs three"><button class="${extrasTab==="cheese"?"on":""}" onclick="setExtrasTab('cheese')">${t2("cheese")}</button><button class="${extrasTab==="milk"?"on":""}" onclick="setExtrasTab('milk')">${t2("milkCream")}</button><button class="${extrasTab==="sweet"?"on":""}" onclick="setExtrasTab('sweet')">${t2("sweet")}</button></div>`+
+      itemRows(extrasTab==="cheese"?CHEESES:extrasTab==="milk"?MILKS:SWEETS)+
       `<h3>${t("drink")}</h3>`+optionButtons(DRINKS,drink,"setDrink");
   }else if(openSection==="ate"){
     body=optionButtons([["quarter",.25],["ateHalf",.5],["threeQuarter",.75],["all",1]],ate,"setAte");
@@ -445,10 +481,11 @@ function setProfileField(field,val){
 function toggleSection(s){openSection=openSection===s?"":s;render()}
 function setPortion(v){portion=v;render()}
 function setPlateSize(v){plateSize=v;render()}
-function setDressing(v){dressing=v;render()}
+function setDressTab(v){dressTab=v;render()}
+function setExtrasTab(v){extrasTab=v;render()}
+function toggleHidden(key,cal){if(hidden[key]===cal)delete hidden[key];else hidden[key]=cal;render()}
 function setDrink(v){drink=v;render()}
 function setAte(v){ate=v;render()}
-function toggleExtra(v){extras.has(v)?extras.delete(v):extras.add(v);render()}
 function addToToday(){
   todayData.total+=totals().total;
   localStorage.setItem("ltw-today",JSON.stringify(todayData));
@@ -459,8 +496,8 @@ function clearToday(){
   localStorage.setItem("ltw-today",JSON.stringify(todayData));render();
 }
 function resetMeal(){
-  meal=JSON.parse(JSON.stringify(SAMPLE));portion=1;plateSize=1;dressing=0;ate=1;drink=0;
-  extras.clear();openSection="";
+  meal=JSON.parse(JSON.stringify(SAMPLE));portion=1;plateSize=1;ate=1;drink=0;
+  hidden={};openSection="";
   $("plate").classList.remove("has-photo","scanning");$("photo").removeAttribute("src");
   $("fileInput").value="";setStatus("");render();
 }
@@ -537,7 +574,7 @@ async function scanPhoto(file){
       throw new Error(msg);
     }
     meal=parseGemini(data);
-    portion=1;plateSize=1;dressing=0;ate=1;drink=0;extras.clear();openSection="";
+    portion=1;plateSize=1;ate=1;drink=0;hidden={};openSection="";
     setStatus(t("done"));render();
   }catch(err){
     console.error(err);
