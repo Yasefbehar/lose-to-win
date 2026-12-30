@@ -313,6 +313,47 @@ body:has(.plate.has-photo) .resultcard{padding:5px 8px}
 body:has(.plate.has-photo) .nutrition span{font-size:15.5px;padding:6px 13px}
 body:has(.plate.has-photo) .range{font-size:16.5px}
 body:has(.plate.has-photo) .serving,body:has(.plate.has-photo) .ingredients{font-size:15px}
+
+body:has(.plate.has-photo) .sections{gap:7px;margin-top:7px}
+body:has(.plate.has-photo) .sections button{padding:5px 2px;font-size:14.5px}
+body:has(.plate.has-photo) .sections button .secicon{font-size:21px}
+body:has(.plate.has-photo) .savebtn{padding:10px;margin-top:7px}
+body:has(.plate.has-photo) .scanbtn{padding:9px}
+body:has(.plate.has-photo) .hiddentip{margin-top:6px;padding:5px}
+
+/* killer UI */
+body{background:linear-gradient(180deg,#dff7e8 0%,#fff7e6 55%,#ffeef3 100%)}
+.wrap{padding:8px 12px 10px}
+.headrow{background:linear-gradient(135deg,#173a5e,#1d7a5f);border-radius:20px;padding:9px 12px;box-shadow:0 8px 20px rgba(23,58,94,.25)}
+.headrow h1{color:#fff;font-size:24px}
+.langs button{background:#ffffffe8;border-color:#ffffff}
+.langs button.on{background:#ffb020;color:#173a5e;border-color:#ffb020}
+.plate{margin-top:9px;border-radius:28px}
+.dishrow{background:#ffffffcc;border:2px solid #cfe9db;border-radius:18px;padding:7px 10px}
+.resultcard{border-radius:26px}
+.sections{grid-auto-rows:78px}
+.sections button{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sections button .secicon{font-size:25px;line-height:1}
+footer{color:#173a5e}
+body:has(.plate.has-photo) .sections{grid-auto-rows:72px}
+body:has(.plate.has-photo) .sections button{height:100%;padding:4px 2px;font-size:14.5px}
+body:has(.plate.has-photo) .sections button .secicon{font-size:23px}
+
+/* new UI v2 */
+.resultcard{min-height:168px}
+footer{position:sticky;bottom:0;background:#ffffffee;border-radius:14px;padding:7px;margin-top:8px;z-index:5}
+body:has(.plate.has-photo) .hiddentip{display:none}
+body:has(.plate.has-photo) .resultcard{min-height:168px}
+
+/* centered header */
+.headrow{flex-direction:column;align-items:center;text-align:center;gap:6px}.langs{justify-content:center}
+
+/* real rearrange v3 */
+.wrap{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"head head" "plate result" "plate actions" "tags save" "dish dish" "sections sections" "tip tip" "footer footer";gap:8px;align-items:start}
+.headrow{grid-area:head}.plate{grid-area:plate;height:320px;margin-top:0}.resultcard{grid-area:result;margin-top:0;min-height:210px}.actions{grid-area:actions}.tags{grid-area:tags}.savebtn{grid-area:save;margin-top:0}.dishrow{grid-area:dish}.sections{grid-area:sections}.hiddentip{grid-area:tip}.footer,footer{grid-area:footer}.note,.status{display:none}
+.scanbtn{width:100%;height:64px;font-size:19px}
+body:has(.plate.has-photo) .plate{height:320px}
+body:has(.plate.has-photo) .resultcard{min-height:210px}
 </style>
 </head>
 <body>
