@@ -325,7 +325,7 @@ button.photolabel{pointer-events:auto;cursor:pointer;font-family:inherit}
     <h2 id="fixTitle"></h2>
     <div class="fixhint" id="fixHint"></div>
     
-    <div class="fixhint">Base total wrong? Adjust any scan:</div>
+    <div class="fixhint" id="fixTotal" style="font-size:26px;font-weight:950;color:#d35400"></div><div class="fixhint">Base total wrong? Adjust any scan:</div>
 <div class="fixchips">
 <button type="button" onclick="removeHidden('base',25)">−25 cal</button><button type="button" onclick="removeHidden('base',10)">−10 cal</button>
 <button type="button" onclick="addHidden('base',10)">+10 cal</button><button type="button" onclick="addHidden('base',25)">+25 cal</button>
@@ -477,7 +477,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   $("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>
     `<span class="tag">${escapeHtml(i.name)} · ${Math.round(num(i.calories))} ${t("cal")}</span>`).join("");
   const z=totals();
-  const hasMeal=z.total>0;$("total").textContent=hasMeal?z.total.toLocaleString():"—";$("saveTotal").textContent=hasMeal?z.total.toLocaleString():"—";$("saveBtn").disabled=!hasMeal;
+  const hasMeal=z.total>0;$("total").textContent=hasMeal?z.total.toLocaleString():"—"; if($("fixTotal"))$("fixTotal").textContent="Total now: "+$("total").textContent+" cal";$("saveTotal").textContent=hasMeal?z.total.toLocaleString():"—";$("saveBtn").disabled=!hasMeal;
   $("range").textContent=hasMeal?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";
   $("nutrition").innerHTML=!hasMeal?"":
     `<span>${t("protein")} ${z.protein}g</span><span>${t("sugarWord")} ${z.sugar}g</span>`+
