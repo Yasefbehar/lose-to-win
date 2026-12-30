@@ -383,6 +383,9 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
 
 /* label fit v9 */
 .photolabel{max-width:78%;font-size:13px;line-height:1.2;overflow-wrap:break-word}
+
+/* label center v11 */
+.photolabel{max-width:72%!important}
 </style>
 </head>
 <body>
@@ -563,7 +566,7 @@ async function recalcDish(name){
 
 let editIdx=-1;
 window.editItem=function editItem(idx){editIdx=idx;const i=meal.items[idx];if(!i)return;$("ieName").textContent=i.name;$("ieCal").textContent=Math.round(i.calories)+" cal";$("ieInput").value="";$("itemEdit").classList.add("open");}
-function ieSync(){const z=totals();$("total").textContent=z.total>0?z.total.toLocaleString():"—";$("saveTotal").textContent=$("total").textContent;$("range").textContent=z.total>0?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";$("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>`<span class="tag">${escapeHtml(i.name)} · ${Math.round(num(i.calories))} ${t("cal")}</span>`).join("");$("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(38,Math.min(62,i.x||50))}%;top:${Math.max(28,Math.min(72,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";}
+function ieSync(){const z=totals();$("total").textContent=z.total>0?z.total.toLocaleString():"—";$("saveTotal").textContent=$("total").textContent;$("range").textContent=z.total>0?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";$("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>`<span class="tag">${escapeHtml(i.name)} · ${Math.round(num(i.calories))} ${t("cal")}</span>`).join("");$("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(42,Math.min(58,i.x||50))}%;top:${Math.max(35,Math.min(60,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";}
 function ieAdjust(f){const i=meal.items[editIdx];if(!i)return;const old=i.calories;i.calories=Math.max(5,Math.round(i.calories*f));meal.total=Math.max(0,meal.total+(i.calories-old));$("ieCal").textContent=i.calories+" cal";ieSync();$("itemEdit").classList.add("open");}
 $("ieSmaller").onclick=()=>ieAdjust(.75);
 $("ieBigger").onclick=()=>ieAdjust(1.33);
@@ -581,7 +584,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   $("fixTitle").textContent=ft("title");$("fixHint").textContent=ft("hint");$("fixInput").placeholder=ft("ph");$("fixGo").textContent=ft("go");
   if($("fixChips"))$("fixChips").innerHTML=ft("chips").map((c,i)=>`<button type="button" data-fix="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>recalcDish(ft("chips")[Number(b.dataset.fix)]));
-  $("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(38,Math.min(62,i.x||50))}%;top:${Math.max(28,Math.min(72,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";
+  $("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(42,Math.min(58,i.x||50))}%;top:${Math.max(35,Math.min(60,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";
   $("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>
     `<span class="tag">${escapeHtml(i.name)} · ${Math.round(num(i.calories))} ${t("cal")}</span>`).join("");
   const z=totals();
