@@ -56,6 +56,9 @@ footer{margin-top:auto;padding-top:4px;font-size:13px;font-weight:900}
 .panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .panelhead h2{margin:0;font-size:21px}
 .close{border:0;background:#e9f6ec;color:#173a5e;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:950;cursor:pointer}
+.donebar{width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px;background:#1e7a46;color:#fff;font-size:19px;font-weight:950;cursor:pointer}
+.spoons{display:block;font-size:19px;letter-spacing:1px;margin-top:2px}
+.spoonback{border:0;background:transparent;font-size:19px;cursor:pointer;padding:2px 4px}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .opts.three{grid-template-columns:repeat(3,1fr)}
 .opts button{border:2px solid #a9d8ba;background:#f4fbf6;color:#173a5e;border-radius:16px;padding:13px 6px;font-size:16px;font-weight:950;cursor:pointer;min-height:52px}
@@ -232,6 +235,33 @@ body::before{content:'🍎 🥦 🍋 🥕 🍇 🫑 🍓 🥒 🥑 🍊 🍆 �
 .fixrow input{flex:1;min-width:0;border:2px solid #a9d8ba;border-radius:14px;padding:11px;background:#fff;color:#173a5e;font-weight:850;font-size:16px}
 .fixrow button{border:0;border-radius:14px;background:#1d9e6c;color:#fff;padding:11px 14px;font-size:15.5px;font-weight:950;cursor:pointer}
 .fixclose{position:absolute;top:10px;inset-inline-end:10px;border:0;background:#e9f6ec;color:#173a5e;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:950;cursor:pointer}
+
+/* colorful playful panels, like front buttons */
+.panel{background:linear-gradient(180deg,#fffdf5,#f2fbf4)}
+.panelhead h2{font-size:23px}
+.tabs button:nth-child(1){background:#fff3df;border-color:#ffd9a8}
+.tabs button:nth-child(2){background:#e8f3ff;border-color:#bcd9ff}
+.tabs button:nth-child(3){background:#ffeef3;border-color:#ffc7d6}
+.tabs button.on{background:#173a5e;color:#fff;border-color:#173a5e}
+.itemrow:nth-child(4n+1){background:#fff7e8;border-color:#ffd9a8}
+.itemrow:nth-child(4n+2){background:#eef6ff;border-color:#bcd9ff}
+.itemrow:nth-child(4n+3){background:#fff0f5;border-color:#ffc7d6}
+.itemrow:nth-child(4n){background:#eafaf0;border-color:#a9dfc4}
+.itemrow b{font-size:17.5px}
+.amts button{background:#ffffffd9;font-size:14.5px;padding:10px 2px;border-radius:14px}
+.amts button.on{background:#1d9e6c;color:#fff;border-color:#1d9e6c}
+.opts button:nth-child(4n+1){background:#fff3df;border-color:#ffd9a8}
+.opts button:nth-child(4n+2){background:#e8f3ff;border-color:#bcd9ff}
+.opts button:nth-child(4n+3){background:#ffeef3;border-color:#ffc7d6}
+.opts button:nth-child(4n){background:#e2f6ec;border-color:#a9dfc4}
+.opts button.on{background:#1d9e6c;border-color:#1d9e6c;color:#fff}
+.spoonback{background:#fff;border:2px solid #ffc7d6;border-radius:14px;font-size:17px;padding:6px 8px}
+
+.nutrition span{font-size:14px;padding:6px 12px;border-width:2px}
+.nutrition span:nth-child(1){background:#ffeef3;border-color:#ffc7d6}
+.nutrition span:nth-child(2){background:#fff3df;border-color:#ffd9a8}
+.nutrition span:nth-child(3){background:#e8f3ff;border-color:#bcd9ff}
+.nutrition span:nth-child(4){background:#e2f6ec;border-color:#a9dfc4}
 </style>
 </head>
 <body>
@@ -434,7 +464,7 @@ function optionButtons(list,current,fn,three=false){
 }
 function itemRows(list){
   return list.map(([key,amts])=>`<div class="itemrow"><b>${t2(key)}</b><div class="amts">`+
-    amts.map(([label,cal])=>{const n=Math.round((hidden[key+"_"+cal]||0)/cal);return `<button class="${n?"on":""}" onclick="addHidden('${key}',${cal})">${t2(label)}${n?" ×"+n:""}<small>+${cal} ${t("cal")}</small></button>`+(n?`<button class="minus" aria-label="minus" onclick="removeHidden('${key}',${cal})">−</button>`:"")}).join("")+
+    amts.map(([label,cal])=>{const n=Math.round((hidden[key+"_"+cal]||0)/cal);return `<button class="${n?"on":""}" onclick="addHidden('${key}',${cal})">${t2(label)}<small>+${cal} ${t("cal")}</small>${n?`<span class="spoons">${"🥄".repeat(Math.min(n,8))}${n>8?" ×"+n:""}</span>`:""}</button>`+(n?`<button class="spoonback" aria-label="take one spoon back" title="Tap to take one spoon back" onclick="removeHidden('${key}',${cal})">↩️🥄</button>`:"")}).join("")+
     `</div></div>`).join("");
 }
 function renderPanel(z){
@@ -515,7 +545,7 @@ function renderPanel(z){
       <button class="smallaction" onclick="clearToday()">${t("clearToday")}</button>`;
   }
   p.className="panel open";
-  p.innerHTML=`<div class="panelhead"><h2>${t(openSection)}</h2><button class="close" aria-label="${t("close")}" onclick="toggleSection('${openSection}')">×</button></div>${body}`;
+  p.innerHTML=`<div class="panelhead"><h2>${t(openSection)}</h2></div>${body}<button class="donebar" onclick="toggleSection('${openSection}')">✓ ${{en:"Done — back to main",tr:"Bitti — ana sayfaya dön",he:"סיום — חזרה לראשי",es:"Listo — volver"}[lang]||"Done — back to main"}</button>`;
   if(openSection==="profile")initWheels();
 }
 const WHEEL_H=50;let wheelTimers={};
