@@ -630,7 +630,7 @@ function ieAdjust(f){const i=meal.items[editIdx];if(!i)return;const old=i.calori
 $("ieSmaller").onclick=()=>ieAdjust(.75);
 $("ieSetGrams").onclick=()=>{const i=meal.items[editIdx];const g=parseFloat($("ieGrams").value);if(!i||!(g>0))return;const m=String(i.name).match(/(\d+(?:\.\d+)?)\s*(g|ml)/i);const cur=m?parseFloat(m[1]):0;if(cur>0){ieAdjust(g/cur);i.name=String(i.name).replace(/(~?\d+(?:\.\d+)?)\s*(g|ml)/i,"~"+Math.round(g)+"$2");$("ieName").textContent=i.name;ieSync();}};
 $("ieBigger").onclick=()=>ieAdjust(1.33);
-$("ieRemove").onclick=()=>{const i=meal.items[editIdx];if(i){const share=meal.total?i.calories/meal.total:1;meal.protein*=1-share;meal.sugar*=1-share;meal.salt*=1-share;meal.total=Math.max(0,meal.total-i.calories);meal.items.splice(editIdx,1);}editIdx=-1;$("itemEdit").classList.remove("open");ieSync();};
+$("ieRemove").onclick=()=>{const i=meal.items[editIdx];if(i){const share=meal.total?i.calories/meal.total:1;meal.protein*=1-share;meal.sugar*=1-share;meal.salt*=1-share;if(/soda|seltzer|coke|cola|drink|can|juice/i.test(i.name))meal.sugar=Math.max(0,meal.sugar-Math.round(i.calories/4));if(meal.packaged){meal.packaged=false;meal.serving=""}meal.total=Math.max(0,meal.total-i.calories);meal.items.splice(editIdx,1);}editIdx=-1;$("itemEdit").classList.remove("open");ieSync();};
 $("ieDone").onclick=()=>{const v=$("ieInput").value.trim();if(v&&meal.items[editIdx]){meal.items[editIdx].name=v;} $("itemEdit").classList.remove("open");render();};
 $("fixBtn").onclick=()=>{$("fixPanel").classList.add("open");$("fixInput").value="";};
 $("fixClose").onclick=()=>$("fixPanel").classList.remove("open");
