@@ -437,7 +437,7 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
 .fixbtn{grid-area:wrong;width:100%;min-height:72px;border-radius:20px;font-size:18px;font-weight:900;align-self:center}
 .fixbtn:not(.show){display:none!important}
 .savebtn{align-self:center!important;margin-top:0!important}
-</style>
+.fixbtn{display:block!important}.resultcard{min-height:210px!important}</style>
 </head>
 <body>
 <main class="wrap">
@@ -632,17 +632,16 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   $("homeBtn").classList.toggle("on",place==="home");
   $("restBtn").classList.toggle("on",place==="restaurant");
   $("dish").textContent=meal.dish||t("yourPlate");
-  const fb=$("fixBtn");fb.textContent=ft("wrong");fb.classList.toggle("show",meal.total>0&&!!lastBase64);
+  const fb=$("fixBtn");fb.textContent=ft("wrong");fb.classList.add("show");
   $("fixTitle").textContent=ft("title");$("fixHint").textContent=ft("hint");$("fixInput").placeholder=ft("ph");$("fixGo").textContent=ft("go");
   if($("fixChips"))$("fixChips").innerHTML=ft("chips").map((c,i)=>`<button type="button" data-fix="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>recalcDish(ft("chips")[Number(b.dataset.fix)]));
   $("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(42,Math.min(58,i.x||50))}%;top:${Math.max(35,Math.min(60,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";
-  $("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>
-    `<span class="tag"><b class="tagcal">${Math.round(num(i.calories))} ${t("cal")}</b><span>${escapeHtml(i.name)}</span></span>`).join("");
+  $("tags").innerHTML=(meal.items&&meal.items.length)?(meal.items||[]).slice(0,8).map(i=>`<span class="tag"><b class="tagcal">${Math.round(num(i.calories))} ${t("cal")}</b><span>${escapeHtml(i.name)}</span></span>`).join(""):`<span class="tag"><b class="tagcal">— ${t("cal")}</b><span>${t("yourPlate")}</span></span>`;
   const z=totals();
   const hasMeal=z.total>0;$("total").textContent=hasMeal?z.total.toLocaleString():"—"; if($("fixTotal"))$("fixTotal").textContent="Total now: "+$("total").textContent+" cal";$("saveTotal").textContent=hasMeal?z.total.toLocaleString():"—";$("saveBtn").disabled=!hasMeal;
   $("range").textContent=hasMeal?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";
-  $("nutrition").innerHTML=!hasMeal?"":
+  $("nutrition").innerHTML=!hasMeal?`<span>${t("protein")} —</span><span>${t("sugarWord")} —</span><span>${t("salt")} —</span><span></span>`:
     `<span>${t("protein")} ${z.protein}g</span><span>${t("sugarWord")} ${z.sugar}g</span>`+
     `<span>${t("salt")} ${z.salt}mg</span><span>🚶 ${t("walk")} ~${z.walk} ${t("min")}</span>`;
   const sv=$("serving"),ig=$("ingredients");
@@ -653,7 +652,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   if(hasMeal&&meal.ingredients){
     ig.textContent=t("ingredients")+": "+meal.ingredients;
     ig.classList.add("show");
-  }else{ig.textContent="";ig.classList.remove("show")}
+  }else{ig.textContent=t("ingredients")+":";ig.classList.add("show")}
   $("sections").innerHTML=SECTIONS.map(([key,icon])=>
     `<button class="${openSection===key?"on":""}" onclick="toggleSection('${key}')"><span class="secicon">${icon}</span>${t(key)}</button>`).join("");
   renderPanel(z);
