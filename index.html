@@ -479,6 +479,7 @@ body:has(.plate.has-photo) .resultcard{min-height:210px}
   <section class="panel" id="panel" aria-live="polite"></section>
 
   <section class="itemedit" id="itemEdit"><h2 id="ieName"></h2><div class="cal" id="ieCal"></div>
+<div class="row"><input id="ieGrams" type="number" inputmode="numeric" placeholder="⚖️ Real grams? e.g. 315" style="flex:1;font-size:18px;padding:12px;border-radius:14px;border:2px solid #173a5e"><button id="ieSetGrams" type="button" style="background:#173a5e;color:#fff;font-weight:900;border-radius:14px;padding:12px 16px">Set grams</button></div>
 <input id="ieInput" type="text" autocomplete="off" placeholder="Wrong food? Type the right name">
 <div class="row"><button id="ieSmaller" type="button">− Smaller</button><button id="ieBigger" type="button">+ Bigger</button><button class="del" id="ieRemove" type="button">🗑 Remove</button></div>
 <button class="donebar" id="ieDone" type="button">✓ Done — back to main</button></section>
@@ -617,10 +618,11 @@ async function recalcDish(name){
 }
 
 let editIdx=-1;
-window.editItem=function editItem(idx){editIdx=idx;const i=meal.items[idx];if(!i)return;$("ieName").textContent=i.name;$("ieCal").textContent=Math.round(i.calories)+" cal";$("ieInput").value="";$("itemEdit").classList.add("open");}
+window.editItem=function editItem(idx){editIdx=idx;const i=meal.items[idx];if(!i)return;$("ieName").textContent=i.name;$("ieCal").textContent=Math.round(i.calories)+" cal";$("ieInput").value="";$("ieGrams").value="";$("itemEdit").classList.add("open");}
 function ieSync(){const z=totals();$("nutrition").innerHTML=z.total>0?`<span>${t("protein")} ${z.protein}g</span><span>${t("sugarWord")} ${z.sugar}g</span><span>${t("salt")} ${z.salt}mg</span><span></span>`:`<span>${t("protein")} —</span><span>${t("sugarWord")} —</span><span>${t("salt")} —</span><span></span>`;$("total").textContent=z.total>0?z.total.toLocaleString():"—";$("saveTotal").textContent=$("total").textContent;$("range").textContent=z.total>0?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";$("tags").innerHTML=(meal.items||[]).slice(0,8).map(i=>`<span class="tag"><b class="tagcal">${Math.round(num(i.calories))} ${t("cal")}</b><span>${escapeHtml(i.name)}</span></span>`).join("");$("photolabels").innerHTML=lastBase64?(meal.items||[]).slice(0,5).map(i=>`<button type="button" class="photolabel" onclick="editItem(${meal.items.indexOf(i)})" style="left:${Math.max(42,Math.min(58,i.x||50))}%;top:${Math.max(35,Math.min(60,i.y||50))}%">${escapeHtml(String(i.name).replace(/\s*\(~?\d+(g|ml)\)/,""))} <b>${Math.round(num(i.calories))}</b> ✕</button>`).join(""):"";}
 function ieAdjust(f){const i=meal.items[editIdx];if(!i)return;const old=i.calories;i.calories=Math.max(5,Math.round(i.calories*f));const r=old?i.calories/old:1,share=meal.total?old/meal.total:1,k=1-share+share*r;meal.protein*=k;meal.sugar*=k;meal.salt*=k;meal.total=Math.max(0,meal.total+(i.calories-old));$("ieCal").textContent=i.calories+" cal";ieSync();$("itemEdit").classList.add("open");}
 $("ieSmaller").onclick=()=>ieAdjust(.75);
+$("ieSetGrams").onclick=()=>{const i=meal.items[editIdx];const g=parseFloat($("ieGrams").value);if(!i||!(g>0))return;const m=String(i.name).match(/(\d+(?:\.\d+)?)\s*(g|ml)/i);const cur=m?parseFloat(m[1]):0;if(cur>0){ieAdjust(g/cur);i.name=String(i.name).replace(/(~?\d+(?:\.\d+)?)\s*(g|ml)/i,"~"+Math.round(g)+"$2");$("ieName").textContent=i.name;ieSync();}};
 $("ieBigger").onclick=()=>ieAdjust(1.33);
 $("ieRemove").onclick=()=>{const i=meal.items[editIdx];if(i){const share=meal.total?i.calories/meal.total:1;meal.protein*=1-share;meal.sugar*=1-share;meal.salt*=1-share;meal.total=Math.max(0,meal.total-i.calories);meal.items.splice(editIdx,1);}editIdx=-1;$("itemEdit").classList.remove("open");ieSync();};
 $("ieDone").onclick=()=>{const v=$("ieInput").value.trim();if(v&&meal.items[editIdx]){meal.items[editIdx].name=v;} $("itemEdit").classList.remove("open");render();};
