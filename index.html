@@ -641,8 +641,8 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   if($("fixChips"))$("fixChips").innerHTML=ft("chips").map((c,i)=>`<button type="button" data-fix="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>recalcDish(ft("chips")[Number(b.dataset.fix)]));
   $("photolabels").innerHTML=lastBase64?labelHTML():"";
-  $("tags").innerHTML=totalTag(z);
   const z=totals();
+  $("tags").innerHTML=totalTag(z);
   const hasMeal=z.total>0;$("total").textContent=hasMeal?z.total.toLocaleString():"—"; if($("fixTotal"))$("fixTotal").textContent="Total now: "+$("total").textContent+" cal";$("saveTotal").textContent=hasMeal?z.total.toLocaleString():"—";$("saveBtn").disabled=!hasMeal;
   $("range").textContent=hasMeal?z.lo.toLocaleString()+"–"+z.hi.toLocaleString():"—";
   $("nutrition").innerHTML=!hasMeal?`<span>${t("protein")} —</span><span>${t("sugarWord")} —</span><span>${t("salt")} —</span><span></span>`:
