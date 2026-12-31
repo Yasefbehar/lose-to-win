@@ -655,9 +655,9 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
     sv.classList.add("show");
   }else{sv.textContent="";sv.classList.remove("show")}
   if(hasMeal&&meal.ingredients){
-    ig.textContent=t("ingredients")+": "+meal.ingredients;
+    ig.innerHTML='<span style="display:block;color:#d62828;font-weight:1000">'+t("ingredients")+':</span>'+meal.ingredients;
     ig.classList.add("show");
-  }else{ig.textContent=t("ingredients")+":";ig.classList.add("show")}
+  }else{ig.innerHTML='<span style="display:block;color:#d62828;font-weight:1000">'+t("ingredients")+':</span>';ig.classList.add("show")}
   $("sections").innerHTML=SECTIONS.map(([key,icon])=>
     `<button class="${openSection===key?"on":""}" onclick="toggleSection('${key}')"><span class="secicon">${icon}</span>${t(key)}</button>`).join("");
   renderPanel(z);
