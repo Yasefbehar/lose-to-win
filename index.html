@@ -651,6 +651,8 @@ footer{flex:0 0 auto!important;margin:0!important;padding:0!important;font-size:
   border-color:#0f7a4d!important;box-shadow:0 6px 18px rgba(29,158,108,.45)!important;opacity:1!important}
 .clearbtn:disabled{cursor:default}
 .clearbtn:disabled:not(.cleared){opacity:.45;box-shadow:none}
+.fixbtn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.bigaction:disabled{opacity:.55;cursor:default;box-shadow:none}
 /* Profile: colorful like front page, not all green */
 .pcard{border-radius:18px;padding:9px 10px 2px;margin-bottom:9px;border:2px solid}
 .pcard-sex{background:#eef2ff;border-color:#c9ceff}
@@ -956,7 +958,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.
   $("homeBtn").classList.toggle("on",place==="home");
   $("restBtn").classList.toggle("on",place==="restaurant");
   $("dish").textContent=meal.dish||t("yourPlate");
-  const fb=$("fixBtn");fb.textContent=ft("wrong");fb.classList.add("show");
+  const fb=$("fixBtn");fb.textContent=ft("wrong");fb.classList.add("show");fb.disabled=!(meal.total>0||lastBase64);
   $("fixTitle").textContent=ft("title");$("fixHint").textContent=ft("hint");$("fixInput").placeholder=ft("ph");$("fixGo").textContent=ft("go");
   if($("fixChips"))$("fixChips").innerHTML=ft("chips").map((c,i)=>`<button type="button" data-fix="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>recalcDish(ft("chips")[Number(b.dataset.fix)]));
@@ -1066,8 +1068,8 @@ function renderPanel(z){
       <div class="todaynums">${t("todayTotal")}: ${Math.round(todayData.total).toLocaleString()} ${t("cal")}<br>${t("target")}: ${target.toLocaleString()} ${t("cal")}<br>🚶 ${t("walk")}: ~${z.walk} ${t("min")}</div></div>
       <div class="bar"><i style="width:${pct}%"></i></div>
       ${todayData.meals.length?`<div class="todaymeals">${todayData.meals.map(m=>`<div class="todaymeal"><span class="tmname">${escapeHtml(m.name||t("earlierToday"))}</span><span class="tmcal">${m.cal.toLocaleString()} ${t("cal")}</span><button type="button" class="tmdel" aria-label="${t("deleteMeal")}" title="${t("deleteMeal")}" onclick="deleteTodayMeal('${m.id}')">✕</button></div>`).join("")}</div>`:""}
-      <button class="bigaction${lastSavedId?" undostate":""}" onclick="addToToday()">${lastSavedId?t("savedUndo")+" (−"+lastSavedCal.toLocaleString()+" "+t("cal")+")":t("addToday")+" (+"+z.total+")"}</button>
-      <button type="button" class="smallaction clearbtn${clearedFlash?" cleared":""}" ${(!todayData.meals.length||clearedFlash)?"disabled":""} aria-live="polite" onclick="clearToday()">${clearedFlash?t("cleared"):"🗑 "+t("clearToday")}</button>`;
+      <button class="bigaction${lastSavedId?" undostate":""}" ${(!lastSavedId&&!(z.total>0))?"disabled":""} onclick="addToToday()">${lastSavedId?t("savedUndo")+" (−"+lastSavedCal.toLocaleString()+" "+t("cal")+")":t("addToday")+" (+"+z.total+")"}</button>
+      <button type="button" class="smallaction clearbtn${clearedFlash?" cleared":""}" ${((!todayData.meals.length&&!(z.total>0)&&!lastBase64)||clearedFlash)?"disabled":""} aria-live="polite" onclick="clearToday()">${clearedFlash?t("cleared"):"🗑 "+t("clearToday")}</button>`;
   }
   p.className="panel open"+(openSection==="profile"?" profilepanel":"");
   p.innerHTML=`<div class="panelhead"><h2>${t(openSection)}</h2><button class="panelx" aria-label="Close" onclick="toggleSection('${openSection}')">✕</button></div>${body}<button class="donebar" onclick="toggleSection('${openSection}')">✓ ${{en:"Done — back to main",tr:"Bitti — ana sayfaya dön",he:"סיום — חזרה לראשי",es:"Listo — volver"}[lang]||"Done — back to main"}</button>`;
@@ -1174,20 +1176,29 @@ window.deleteTodayMeal=function(id){
 };
 function clearToday(){
   normalizeToday();
-  if(clearedFlash||!todayData.meals.length)return;
+  const hasCurrent=!!lastBase64||meal.total>0||totals().total>0;
+  if(clearedFlash||(!todayData.meals.length&&!hasCurrent))return;
   clearUndoState();
   todayData={date:new Date().toDateString(),total:0,meals:[]};
   persistToday();
   clearedFlash=true;
   if(clearedTimer)clearTimeout(clearedTimer);
   clearedTimer=setTimeout(()=>{clearedFlash=false;clearedTimer=null;render();},1900);
-  render();
+  resetMeal("today"); /* picture + everything belonging to it goes too; stay in Today to show Cleared ✓ */
 }
-function resetMeal(){
+function resetMeal(keepSection=""){
   clearUndoState();
   meal=JSON.parse(JSON.stringify(SAMPLE));portion=1;plateSize=1;ate=1;drink=0;
-  hidden={};openSection="";
-  $("plate").classList.remove("has-photo","scanning");$("photo").removeAttribute("src");
+  hidden={};openSection=keepSection||"";
+  lastBase64=""; /* editIdx lives inside render scope; closing itemEdit below is enough */
+  $("plate").classList.remove("has-photo","scanning");
+  const photo=$("photo");photo.removeAttribute("src");photo.style.transform="";
+  photoY=0;dragStart=null;
+  $("photolabels").innerHTML="";
+  const warn=$("goalWarn");warn.classList.remove("show");warn.innerHTML="";
+  $("itemEdit").classList.remove("open");$("fixPanel").classList.remove("open");
+  $("ieInput").value="";$("ieGrams").value="";$("fixInput").value="";
+  setIngredientsOpen(false);
   $("fileInput").value="";setStatus("");render();
 }
 
