@@ -1314,5 +1314,5 @@ function setIngredientsOpen(open){
 document.getElementById("ingBtn").onclick=function(){setIngredientsOpen(!document.getElementById("ingExpand").classList.contains("open"));};
 document.getElementById("ingClose").onclick=function(){setIngredientsOpen(false);};
 </script>
-<!-- preview only: no service worker registration --></body>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body>
 </html>
