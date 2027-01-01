@@ -629,6 +629,76 @@ footer{flex:0 0 auto!important;margin:0!important;padding:0!important;font-size:
 @media(prefers-reduced-motion:reduce){.ingexpand{transition:none}}
 
 @media(max-height:760px){.sections{height:78px!important}.sections button{height:64px!important;min-height:64px!important;max-height:64px!important;font-size:11px!important}.sections button .secicon{font-size:21px!important}}
+
+/* ===== SHARPEN PREVIEW: tap feel + colorful profile (preview only) ===== */
+/* every panel button visibly answers the finger */
+.panel button,.donebar,.panelx,.tmdel,.ingclose,.fixpanel button,.itemedit button{
+  transition:transform .09s ease,filter .09s ease,box-shadow .09s ease,background .12s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.panel button:active,.donebar:active,.panelx:active,.tmdel:active,.ingclose:active,
+.fixpanel button:active,.itemedit button:active{
+  transform:scale(.92)!important;filter:brightness(.88) saturate(1.5)!important;
+  box-shadow:inset 0 3px 10px rgba(23,58,94,.35),0 1px 3px rgba(23,58,94,.25)!important}
+.panelx:active,.tmdel:active,.ingclose:active{background:#ffb3b3!important;color:#7a0d0d!important}
+.donebar:active{background:#0f7a4d!important}
+/* Clear today: big, unmistakable */
+.clearbtn{display:block;margin:12px auto 2px;padding:13px 30px;font-size:17px;font-weight:1000;
+  border:3px solid #f0a3a3;background:linear-gradient(90deg,#fff1f1,#ffe3e3);color:#9b2226;
+  border-radius:999px;cursor:pointer;box-shadow:0 5px 14px rgba(155,34,38,.18)}
+.clearbtn:active{transform:scale(.90)!important;background:#e5484d!important;color:#fff!important;
+  border-color:#b42318!important;box-shadow:inset 0 4px 12px rgba(0,0,0,.35)!important}
+.clearbtn.cleared{background:linear-gradient(90deg,#1d9e6c,#14795c)!important;color:#fff!important;
+  border-color:#0f7a4d!important;box-shadow:0 6px 18px rgba(29,158,108,.45)!important;opacity:1!important}
+.clearbtn:disabled{cursor:default}
+.clearbtn:disabled:not(.cleared){opacity:.45;box-shadow:none}
+/* Profile: colorful like front page, not all green */
+.pcard{border-radius:18px;padding:9px 10px 2px;margin-bottom:9px;border:2px solid}
+.pcard-sex{background:#eef2ff;border-color:#c9ceff}
+.pcard-act{background:#fff8db;border-color:#ffe58a}
+.pcard-goal{background:#ffeef3;border-color:#ffc7d6}
+.pcard .steplabel{font-size:16px;color:#173a5e;margin-bottom:2px}
+.pcard .seg{margin-bottom:7px}
+.seg.p-sex button:nth-child(1){background:#e8f3ff;border-color:#9cc4ff}
+.seg.p-sex button:nth-child(2){background:#ffeef3;border-color:#ffb3c9}
+.seg.p-act button:nth-child(1){background:#e2f6ec;border-color:#a9dfc4}
+.seg.p-act button:nth-child(2){background:#fff3df;border-color:#ffd9a8}
+.seg.p-act button:nth-child(3){background:#ffe9e3;border-color:#ffb59d}
+.seg.p-goal button:nth-child(1){background:#e2f6ec;border-color:#a9dfc4}
+.seg.p-goal button:nth-child(2){background:#e8f3ff;border-color:#bcd9ff}
+.seg.p-goal button:nth-child(3){background:#fff3df;border-color:#ffd9a8}
+.seg.p-sex button.on,.seg.p-act button.on,.seg.p-goal button.on{
+  background:#173a5e!important;color:#fff!important;border-color:#173a5e!important;
+  box-shadow:0 5px 14px rgba(23,58,94,.35)}
+.punitrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.punitrow .seg{margin:0 0 9px}
+.seg.p-wunit button{background:#eef6ff;border-color:#bcd9ff;min-height:42px;padding:7px 4px}
+.seg.p-hunit button{background:#fff0f5;border-color:#ffc7d6;min-height:42px;padding:7px 4px}
+.seg.p-wunit button.on,.seg.p-hunit button.on{background:#173a5e!important;color:#fff!important;border-color:#173a5e!important}
+.wheels{margin-top:2px}
+.wheelcol{border-radius:18px;padding:7px 5px 8px;border:2px solid}
+.wheelcol[data-field="age"]{background:#fff3df;border-color:#ffd9a8}
+.wheelcol[data-field="weight"]{background:#e8f3ff;border-color:#bcd9ff}
+.wheelcol[data-field="height"]{background:#ffeef3;border-color:#ffc7d6}
+.wheelcol .steplabel{color:#173a5e;font-size:15px}
+.wheelwrap{background:#ffffffd9;border-color:#ffffff;box-shadow:inset 0 2px 8px rgba(23,58,94,.10)}
+.wheelcol[data-field="age"] .wheelband{border-color:#f59e0b;background:#ffedc9}
+.wheelcol[data-field="weight"] .wheelband{border-color:#3b82f6;background:#dbeafe}
+.wheelcol[data-field="height"] .wheelband{border-color:#ec4899;background:#ffe0ec}
+.witem{color:#8aa3b8}
+.wheelpm button{background:#173a5e}
+.wheelcol[data-field="age"] .wheelpm button{background:#d97706}
+.wheelcol[data-field="weight"] .wheelpm button{background:#2563eb}
+.wheelcol[data-field="height"] .wheelpm button{background:#db2777}
+.targetbox{background:linear-gradient(90deg,#ffb020,#ff8a3d);color:#173a5e;border:3px solid #fff;
+  box-shadow:0 8px 20px rgba(255,138,61,.40);font-size:20px;padding:13px;margin-top:2px}
+.psaved{text-align:center;font-weight:1000;color:#14795c;margin-top:8px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.panel button,.donebar{transition:none}}
+
+.panel.profilepanel{max-height:93dvh!important}
+.profilepanel .seg button{min-height:44px;padding:8px 4px}
+.profilepanel .wheelpm button{min-height:36px}
+.profilepanel .pcard{margin-bottom:7px;padding-top:7px}
+.profilepanel .targetbox{padding:10px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="lose-icon-180.png"><link rel="icon" href="lose-icon-192.png"></head>
 <body>
@@ -698,10 +768,10 @@ footer{flex:0 0 auto!important;margin:0!important;padding:0!important;font-size:
 const SCAN_URL="https://lose-to-win-scan.ybehar.workers.dev";
 
 const I={
-en:{cuisine:"What cuisine?",home:"Home",restaurant:"Restaurant",cal:"cal",range:"honest range",scan:"Scan my plate",scanning:"Scanning…",reset:"Reset",note:"🍴 One clear photo, whole plate in the picture.",portion:"Portion",dressing:"Cooking & Dressing",extras:"Extras",ate:"Ate",profile:"Profile",save:"Save to today",today:"Today",half:"Half",regular:"Regular",double:"Double-ish",smallPlate:"Small plate",regularPlate:"Regular plate",bigPlate:"Big plate",plateSize:"Plate size",none:"None",light:"Light",creamy:"Creamy",drink:"Drink beside it",water:"Water",seltzer:"Seltzer",soda:"Soda",juice:"Juice",skim:"Skim milk",whole:"Whole milk",almond:"Almond milk",oat:"Oat milk",sugar:"Sugar spoon",honey:"Honey",butter:"Butter",creamCheese:"Cream cheese",quarter:"¼",ateHalf:"Half",threeQuarter:"¾",all:"All of it",man:"Man",woman:"Woman",age:"Age",weight:"Weight",height:"Height",activity:"Activity",goal:"Goal",low:"Low",medium:"Medium",high:"High",lose:"Lose",maintain:"Maintain",gain:"Gain",target:"Daily target",addToday:"Add this meal to Today",clearToday:"Clear today",todayTotal:"Today so far",walk:"Walk to burn",min:"min",protein:"Protein",sugarWord:"Sugar",salt:"Salt",ready:"Tap Scan, then tell me dressing and extras.",done:"Done. Tap Dressing — hidden calories live there.",limit:"Free scan limit is full for now. Try again later — no charge.",error:"Scan did not work. Try one clear photo again.",setup:"Free AI key is not put in yet.",sample:"Sample plate — scan yours.",yourPlate:"Your plate here",savedAuto:"✓ Saved automatically on this phone",hiddenTip:"🥄 Hidden calories live in dressing & extras",added:"Added to Today ✓",close:"Close",perServing:"per serving",ingredients:"Ingredients",servings:"How many servings?",serv1:"½ serving",serv2:"1 serving",serv3:"2 servings",serv4:"3 servings",serv5:"4 servings",sizeLooks:"Size looks:",smallSize:"Small",mediumSize:"Medium",bigSize:"Big",carbs:"Carbs",fat:"Fat",todaysGoal:"Today's Goal",remaining:"Remaining",overTarget:"Over target",goalExceeded:"Goal exceeded",recommended:"Recommended",savedUndo:"✓ Saved — Undo",removed:"Removed ✓",deleteMeal:"Delete this meal",earlierToday:"Earlier today"},
-tr:{cuisine:"Hangi mutfak?",home:"Ev",restaurant:"Restoran",cal:"kal",range:"dürüst aralık",scan:"Tabağımı tara",scanning:"Taranıyor…",reset:"Sıfırla",note:"🍴 Net bir fotoğraf, tabağın tamamı görünsün.",portion:"Porsiyon",dressing:"Yağ & Sos",extras:"Ekstralar",ate:"Yedim",profile:"Profil",save:"Bugüne kaydet",today:"Bugün",half:"Yarım",regular:"Normal",double:"Çifte yakın",smallPlate:"Küçük tabak",regularPlate:"Normal tabak",bigPlate:"Büyük tabak",plateSize:"Tabak boyu",none:"Yok",light:"Hafif",creamy:"Kremalı",drink:"Yanında içecek",water:"Su",seltzer:"Maden suyu",soda:"Gazoz",juice:"Meyve suyu",skim:"Yağsız süt",whole:"Tam süt",almond:"Badem sütü",oat:"Yulaf sütü",sugar:"Şeker kaşığı",honey:"Bal",butter:"Tereyağı",creamCheese:"Krem peynir",quarter:"¼",ateHalf:"Yarısı",threeQuarter:"¾",all:"Hepsi",man:"Erkek",woman:"Kadın",age:"Yaş",weight:"Kilo",height:"Boy",activity:"Hareket",goal:"Hedef",low:"Az",medium:"Orta",high:"Çok",lose:"Kilo ver",maintain:"Koru",gain:"Kilo al",target:"Günlük hedef",addToday:"Bu öğünü Bugün'e ekle",clearToday:"Bugünü temizle",todayTotal:"Bugün toplam",walk:"Yakmak için yürü",min:"dk",protein:"Protein",sugarWord:"Şeker",salt:"Tuz",ready:"Tara'ya dokun, sonra sos ve ekstraları söyle.",done:"Bitti. Sos'a dokun — gizli kaloriler orada.",limit:"Ücretsiz tarama sınırı şimdilik dolu. Sonra tekrar dene — ücret yok.",error:"Tarama olmadı. Net bir fotoğrafla tekrar dene.",setup:"Ücretsiz yapay zekâ anahtarı henüz konmadı.",sample:"Örnek tabak — seninkini tara.",yourPlate:"Tabağın burada",savedAuto:"✓ Bu telefonda otomatik kaydedildi",hiddenTip:"🥄 Gizli kaloriler sos ve ekstralarda",added:"Bugün'e eklendi ✓",close:"Kapat",perServing:"porsiyon başına",ingredients:"İçindekiler",servings:"Kaç porsiyon yedin?",serv1:"½ porsiyon",serv2:"1 porsiyon",serv3:"2 porsiyon",serv4:"3 porsiyon",serv5:"4 porsiyon",sizeLooks:"Boyu nasıl görünüyor:",smallSize:"Küçük",mediumSize:"Orta",bigSize:"Büyük",carbs:"Karb.",fat:"Yağ",todaysGoal:"Bugünkü hedef",remaining:"Kalan",overTarget:"Hedefi aşan",goalExceeded:"Hedef aşıldı",recommended:"Önerilen",savedUndo:"✓ Kaydedildi — Geri al",removed:"Çıkarıldı ✓",deleteMeal:"Bu öğünü sil",earlierToday:"Bugün daha önce"},
-he:{cuisine:"איזה מטבח?",home:"בית",restaurant:"מסעדה",cal:"קל׳",range:"טווח הוגן",scan:"סרקו את הצלחת",scanning:"סורק…",reset:"איפוס",note:"🍴 תמונה אחת ברורה, כל הצלחת בתמונה.",portion:"מנה",dressing:"שמן ורוטב",extras:"תוספות",ate:"אכלתי",profile:"פרופיל",save:"שמירה להיום",today:"היום",half:"חצי",regular:"רגיל",double:"כמעט כפול",smallPlate:"צלחת קטנה",regularPlate:"צלחת רגילה",bigPlate:"צלחת גדולה",plateSize:"גודל צלחת",none:"בלי",light:"קל",creamy:"קרמי",drink:"שתייה ליד",water:"מים",seltzer:"סודה",soda:"משקה מוגז",juice:"מיץ",skim:"חלב דל",whole:"חלב מלא",almond:"חלב שקדים",oat:"חלב שיבולת שועל",sugar:"כפית סוכר",honey:"דבש",butter:"חמאה",creamCheese:"גבינת שמנת",quarter:"¼",ateHalf:"חצי",threeQuarter:"¾",all:"הכול",man:"גבר",woman:"אישה",age:"גיל",weight:"משקל",height:"גובה",activity:"פעילות",goal:"מטרה",low:"נמוכה",medium:"בינונית",high:"גבוהה",lose:"לרדת",maintain:"לשמור",gain:"לעלות",target:"יעד יומי",addToday:"הוסיפו ארוחה להיום",clearToday:"נקו את היום",todayTotal:"היום עד כה",walk:"הליכה לשריפה",min:"דק׳",protein:"חלבון",sugarWord:"סוכר",salt:"מלח",ready:"הקישו סריקה, ואז ספרו על רוטב ותוספות.",done:"סיימנו. הקישו רוטב — שם הקלוריות הנסתרות.",limit:"מכסת הסריקה החינמית מלאה כרגע. נסו מאוחר יותר — בלי תשלום.",error:"הסריקה לא עבדה. נסו תמונה ברורה אחת שוב.",setup:"מפתח הבינה החינמי עדיין לא הוכנס.",sample:"צלחת לדוגמה — סרקו את שלכם.",yourPlate:"הצלחת שלכם כאן",savedAuto:"✓ נשמר אוטומטית בטלפון הזה",hiddenTip:"🥄 הקלוריות הנסתרות ברוטב ובתוספות",added:"נוסף להיום ✓",close:"סגירה",perServing:"למנה",ingredients:"מרכיבים",servings:"כמה מנות?",serv1:"½ מנה",serv2:"מנה 1",serv3:"2 מנות",serv4:"3 מנות",serv5:"4 מנות",sizeLooks:"הגודל נראה:",smallSize:"קטן",mediumSize:"בינוני",bigSize:"גדול",carbs:"פחמימות",fat:"שומן",todaysGoal:"יעד היום",remaining:"נותר",overTarget:"מעל היעד",goalExceeded:"חריגה מהיעד",recommended:"מומלץ",savedUndo:"✓ נשמר — ביטול",removed:"הוסר ✓",deleteMeal:"מחקו ארוחה זו",earlierToday:"מוקדם יותר היום"},
-es:{cuisine:"¿Qué cocina?",home:"Casa",restaurant:"Restaurante",cal:"cal",range:"rango honesto",scan:"Escanear mi plato",scanning:"Escaneando…",reset:"Reiniciar",note:"🍴 Una foto clara, todo el plato en la foto.",portion:"Porción",dressing:"Aceite y aderezo",extras:"Extras",ate:"Comí",profile:"Perfil",save:"Guardar en hoy",today:"Hoy",half:"Mitad",regular:"Regular",double:"Casi doble",smallPlate:"Plato pequeño",regularPlate:"Plato regular",bigPlate:"Plato grande",plateSize:"Tamaño del plato",none:"Nada",light:"Ligero",creamy:"Cremoso",drink:"Bebida al lado",water:"Agua",seltzer:"Agua con gas",soda:"Refresco",juice:"Jugo",skim:"Leche descremada",whole:"Leche entera",almond:"Leche de almendra",oat:"Leche de avena",sugar:"Cucharada de azúcar",honey:"Miel",butter:"Mantequilla",creamCheese:"Queso crema",quarter:"¼",ateHalf:"La mitad",threeQuarter:"¾",all:"Todo",man:"Hombre",woman:"Mujer",age:"Edad",weight:"Peso",height:"Altura",activity:"Actividad",goal:"Meta",low:"Baja",medium:"Media",high:"Alta",lose:"Bajar",maintain:"Mantener",gain:"Subir",target:"Meta diaria",addToday:"Añadir esta comida a Hoy",clearToday:"Borrar hoy",todayTotal:"Hoy hasta ahora",walk:"Camina para quemar",min:"min",protein:"Proteína",sugarWord:"Azúcar",salt:"Sal",ready:"Toca Escanear y dime aderezo y extras.",done:"Listo. Toca Aderezo: ahí viven las calorías ocultas.",limit:"El límite gratis está lleno por ahora. Intenta luego, sin costo.",error:"El escaneo no funcionó. Prueba una foto clara otra vez.",setup:"La clave gratis de IA aún no está puesta.",sample:"Plato de ejemplo: escanea el tuyo.",yourPlate:"Tu plato aquí",savedAuto:"✓ Guardado automáticamente en este teléfono",hiddenTip:"🥄 Las calorías ocultas viven en aderezo y extras",added:"Añadido a Hoy ✓",close:"Cerrar",perServing:"por porción",ingredients:"Ingredientes",servings:"¿Cuántas porciones?",serv1:"½ porción",serv2:"1 porción",serv3:"2 porciones",serv4:"3 porciones",serv5:"4 porciones",sizeLooks:"El tamaño se ve:",smallSize:"Pequeño",mediumSize:"Mediano",bigSize:"Grande",carbs:"Carbos",fat:"Grasa",todaysGoal:"Meta de hoy",remaining:"Restante",overTarget:"Sobre la meta",goalExceeded:"Meta superada",recommended:"Recomendado",savedUndo:"✓ Guardado — Deshacer",removed:"Quitado ✓",deleteMeal:"Borrar esta comida",earlierToday:"Hoy más temprano"}
+en:{cuisine:"What cuisine?",home:"Home",restaurant:"Restaurant",cal:"cal",range:"honest range",scan:"Scan my plate",scanning:"Scanning…",reset:"Reset",note:"🍴 One clear photo, whole plate in the picture.",portion:"Portion",dressing:"Cooking & Dressing",extras:"Extras",ate:"Ate",profile:"Profile",save:"Save to today",today:"Today",half:"Half",regular:"Regular",double:"Double-ish",smallPlate:"Small plate",regularPlate:"Regular plate",bigPlate:"Big plate",plateSize:"Plate size",none:"None",light:"Light",creamy:"Creamy",drink:"Drink beside it",water:"Water",seltzer:"Seltzer",soda:"Soda",juice:"Juice",skim:"Skim milk",whole:"Whole milk",almond:"Almond milk",oat:"Oat milk",sugar:"Sugar spoon",honey:"Honey",butter:"Butter",creamCheese:"Cream cheese",quarter:"¼",ateHalf:"Half",threeQuarter:"¾",all:"All of it",man:"Man",woman:"Woman",age:"Age",weight:"Weight",height:"Height",activity:"Activity",goal:"Goal",low:"Low",medium:"Medium",high:"High",lose:"Lose",maintain:"Maintain",gain:"Gain",target:"Daily target",addToday:"Add this meal to Today",clearToday:"Clear today",todayTotal:"Today so far",walk:"Walk to burn",min:"min",protein:"Protein",sugarWord:"Sugar",salt:"Salt",ready:"Tap Scan, then tell me dressing and extras.",done:"Done. Tap Dressing — hidden calories live there.",limit:"Free scan limit is full for now. Try again later — no charge.",error:"Scan did not work. Try one clear photo again.",setup:"Free AI key is not put in yet.",sample:"Sample plate — scan yours.",yourPlate:"Your plate here",savedAuto:"✓ Saved automatically on this phone",hiddenTip:"🥄 Hidden calories live in dressing & extras",added:"Added to Today ✓",close:"Close",perServing:"per serving",ingredients:"Ingredients",servings:"How many servings?",serv1:"½ serving",serv2:"1 serving",serv3:"2 servings",serv4:"3 servings",serv5:"4 servings",sizeLooks:"Size looks:",smallSize:"Small",mediumSize:"Medium",bigSize:"Big",carbs:"Carbs",fat:"Fat",todaysGoal:"Today's Goal",remaining:"Remaining",overTarget:"Over target",goalExceeded:"Goal exceeded",recommended:"Recommended",savedUndo:"✓ Saved — Undo",removed:"Removed ✓",deleteMeal:"Delete this meal",earlierToday:"Earlier today",cleared:"Cleared ✓"},
+tr:{cuisine:"Hangi mutfak?",home:"Ev",restaurant:"Restoran",cal:"kal",range:"dürüst aralık",scan:"Tabağımı tara",scanning:"Taranıyor…",reset:"Sıfırla",note:"🍴 Net bir fotoğraf, tabağın tamamı görünsün.",portion:"Porsiyon",dressing:"Yağ & Sos",extras:"Ekstralar",ate:"Yedim",profile:"Profil",save:"Bugüne kaydet",today:"Bugün",half:"Yarım",regular:"Normal",double:"Çifte yakın",smallPlate:"Küçük tabak",regularPlate:"Normal tabak",bigPlate:"Büyük tabak",plateSize:"Tabak boyu",none:"Yok",light:"Hafif",creamy:"Kremalı",drink:"Yanında içecek",water:"Su",seltzer:"Maden suyu",soda:"Gazoz",juice:"Meyve suyu",skim:"Yağsız süt",whole:"Tam süt",almond:"Badem sütü",oat:"Yulaf sütü",sugar:"Şeker kaşığı",honey:"Bal",butter:"Tereyağı",creamCheese:"Krem peynir",quarter:"¼",ateHalf:"Yarısı",threeQuarter:"¾",all:"Hepsi",man:"Erkek",woman:"Kadın",age:"Yaş",weight:"Kilo",height:"Boy",activity:"Hareket",goal:"Hedef",low:"Az",medium:"Orta",high:"Çok",lose:"Kilo ver",maintain:"Koru",gain:"Kilo al",target:"Günlük hedef",addToday:"Bu öğünü Bugün'e ekle",clearToday:"Bugünü temizle",todayTotal:"Bugün toplam",walk:"Yakmak için yürü",min:"dk",protein:"Protein",sugarWord:"Şeker",salt:"Tuz",ready:"Tara'ya dokun, sonra sos ve ekstraları söyle.",done:"Bitti. Sos'a dokun — gizli kaloriler orada.",limit:"Ücretsiz tarama sınırı şimdilik dolu. Sonra tekrar dene — ücret yok.",error:"Tarama olmadı. Net bir fotoğrafla tekrar dene.",setup:"Ücretsiz yapay zekâ anahtarı henüz konmadı.",sample:"Örnek tabak — seninkini tara.",yourPlate:"Tabağın burada",savedAuto:"✓ Bu telefonda otomatik kaydedildi",hiddenTip:"🥄 Gizli kaloriler sos ve ekstralarda",added:"Bugün'e eklendi ✓",close:"Kapat",perServing:"porsiyon başına",ingredients:"İçindekiler",servings:"Kaç porsiyon yedin?",serv1:"½ porsiyon",serv2:"1 porsiyon",serv3:"2 porsiyon",serv4:"3 porsiyon",serv5:"4 porsiyon",sizeLooks:"Boyu nasıl görünüyor:",smallSize:"Küçük",mediumSize:"Orta",bigSize:"Büyük",carbs:"Karb.",fat:"Yağ",todaysGoal:"Bugünkü hedef",remaining:"Kalan",overTarget:"Hedefi aşan",goalExceeded:"Hedef aşıldı",recommended:"Önerilen",savedUndo:"✓ Kaydedildi — Geri al",removed:"Çıkarıldı ✓",deleteMeal:"Bu öğünü sil",earlierToday:"Bugün daha önce",cleared:"Temizlendi ✓"},
+he:{cuisine:"איזה מטבח?",home:"בית",restaurant:"מסעדה",cal:"קל׳",range:"טווח הוגן",scan:"סרקו את הצלחת",scanning:"סורק…",reset:"איפוס",note:"🍴 תמונה אחת ברורה, כל הצלחת בתמונה.",portion:"מנה",dressing:"שמן ורוטב",extras:"תוספות",ate:"אכלתי",profile:"פרופיל",save:"שמירה להיום",today:"היום",half:"חצי",regular:"רגיל",double:"כמעט כפול",smallPlate:"צלחת קטנה",regularPlate:"צלחת רגילה",bigPlate:"צלחת גדולה",plateSize:"גודל צלחת",none:"בלי",light:"קל",creamy:"קרמי",drink:"שתייה ליד",water:"מים",seltzer:"סודה",soda:"משקה מוגז",juice:"מיץ",skim:"חלב דל",whole:"חלב מלא",almond:"חלב שקדים",oat:"חלב שיבולת שועל",sugar:"כפית סוכר",honey:"דבש",butter:"חמאה",creamCheese:"גבינת שמנת",quarter:"¼",ateHalf:"חצי",threeQuarter:"¾",all:"הכול",man:"גבר",woman:"אישה",age:"גיל",weight:"משקל",height:"גובה",activity:"פעילות",goal:"מטרה",low:"נמוכה",medium:"בינונית",high:"גבוהה",lose:"לרדת",maintain:"לשמור",gain:"לעלות",target:"יעד יומי",addToday:"הוסיפו ארוחה להיום",clearToday:"נקו את היום",todayTotal:"היום עד כה",walk:"הליכה לשריפה",min:"דק׳",protein:"חלבון",sugarWord:"סוכר",salt:"מלח",ready:"הקישו סריקה, ואז ספרו על רוטב ותוספות.",done:"סיימנו. הקישו רוטב — שם הקלוריות הנסתרות.",limit:"מכסת הסריקה החינמית מלאה כרגע. נסו מאוחר יותר — בלי תשלום.",error:"הסריקה לא עבדה. נסו תמונה ברורה אחת שוב.",setup:"מפתח הבינה החינמי עדיין לא הוכנס.",sample:"צלחת לדוגמה — סרקו את שלכם.",yourPlate:"הצלחת שלכם כאן",savedAuto:"✓ נשמר אוטומטית בטלפון הזה",hiddenTip:"🥄 הקלוריות הנסתרות ברוטב ובתוספות",added:"נוסף להיום ✓",close:"סגירה",perServing:"למנה",ingredients:"מרכיבים",servings:"כמה מנות?",serv1:"½ מנה",serv2:"מנה 1",serv3:"2 מנות",serv4:"3 מנות",serv5:"4 מנות",sizeLooks:"הגודל נראה:",smallSize:"קטן",mediumSize:"בינוני",bigSize:"גדול",carbs:"פחמימות",fat:"שומן",todaysGoal:"יעד היום",remaining:"נותר",overTarget:"מעל היעד",goalExceeded:"חריגה מהיעד",recommended:"מומלץ",savedUndo:"✓ נשמר — ביטול",removed:"הוסר ✓",deleteMeal:"מחקו ארוחה זו",earlierToday:"מוקדם יותר היום",cleared:"נוקה ✓"},
+es:{cuisine:"¿Qué cocina?",home:"Casa",restaurant:"Restaurante",cal:"cal",range:"rango honesto",scan:"Escanear mi plato",scanning:"Escaneando…",reset:"Reiniciar",note:"🍴 Una foto clara, todo el plato en la foto.",portion:"Porción",dressing:"Aceite y aderezo",extras:"Extras",ate:"Comí",profile:"Perfil",save:"Guardar en hoy",today:"Hoy",half:"Mitad",regular:"Regular",double:"Casi doble",smallPlate:"Plato pequeño",regularPlate:"Plato regular",bigPlate:"Plato grande",plateSize:"Tamaño del plato",none:"Nada",light:"Ligero",creamy:"Cremoso",drink:"Bebida al lado",water:"Agua",seltzer:"Agua con gas",soda:"Refresco",juice:"Jugo",skim:"Leche descremada",whole:"Leche entera",almond:"Leche de almendra",oat:"Leche de avena",sugar:"Cucharada de azúcar",honey:"Miel",butter:"Mantequilla",creamCheese:"Queso crema",quarter:"¼",ateHalf:"La mitad",threeQuarter:"¾",all:"Todo",man:"Hombre",woman:"Mujer",age:"Edad",weight:"Peso",height:"Altura",activity:"Actividad",goal:"Meta",low:"Baja",medium:"Media",high:"Alta",lose:"Bajar",maintain:"Mantener",gain:"Subir",target:"Meta diaria",addToday:"Añadir esta comida a Hoy",clearToday:"Borrar hoy",todayTotal:"Hoy hasta ahora",walk:"Camina para quemar",min:"min",protein:"Proteína",sugarWord:"Azúcar",salt:"Sal",ready:"Toca Escanear y dime aderezo y extras.",done:"Listo. Toca Aderezo: ahí viven las calorías ocultas.",limit:"El límite gratis está lleno por ahora. Intenta luego, sin costo.",error:"El escaneo no funcionó. Prueba una foto clara otra vez.",setup:"La clave gratis de IA aún no está puesta.",sample:"Plato de ejemplo: escanea el tuyo.",yourPlate:"Tu plato aquí",savedAuto:"✓ Guardado automáticamente en este teléfono",hiddenTip:"🥄 Las calorías ocultas viven en aderezo y extras",added:"Añadido a Hoy ✓",close:"Cerrar",perServing:"por porción",ingredients:"Ingredientes",servings:"¿Cuántas porciones?",serv1:"½ porción",serv2:"1 porción",serv3:"2 porciones",serv4:"3 porciones",serv5:"4 porciones",sizeLooks:"El tamaño se ve:",smallSize:"Pequeño",mediumSize:"Mediano",bigSize:"Grande",carbs:"Carbos",fat:"Grasa",todaysGoal:"Meta de hoy",remaining:"Restante",overTarget:"Sobre la meta",goalExceeded:"Meta superada",recommended:"Recomendado",savedUndo:"✓ Guardado — Deshacer",removed:"Quitado ✓",deleteMeal:"Borrar esta comida",earlierToday:"Hoy más temprano",cleared:"Borrado ✓"}
 };
 
 const SAMPLE={dish:"",items:[],total:0,protein:0,carbs:0,fat:0,sugar:0,salt:0,packaged:false,serving:"",ingredients:""};
@@ -735,6 +805,7 @@ let profile=Object.assign({sex:"man",age:60,weight:180,weightUnit:"lb",height:68
   JSON.parse(localStorage.getItem("ltw-profile")||"{}"));
 let todayData=JSON.parse(localStorage.getItem("ltw-today")||"{}");
 let lastSavedId=null,lastSavedCal=0,lastSavedAt=0,lastSavedSig="",undoTimer=null;
+let clearedFlash=false,clearedTimer=null;
 function normalizeToday(){
   if(!todayData||todayData.date!==new Date().toDateString())todayData={date:new Date().toDateString(),total:0,meals:[]};
   const hadMeals=Array.isArray(todayData.meals); /* old format had only total: migrate once, never resurrect deleted meals */
@@ -937,24 +1008,24 @@ function renderPanel(z){
     body=optionButtons([["quarter",.25],["ateHalf",.5],["threeQuarter",.75],["all",1]],ate,"setAte");
   }else if(openSection==="profile"){
     const seg=(field,list,cls="")=>`<div class="seg ${cls}">`+list.map(([v,l])=>`<button class="${profile[field]===v?"on":""}" onclick="setProfileField('${field}','${v}')">${l}</button>`).join("")+"</div>";
-    const wheel=(field,label)=>{const c=wheelCfg(field);return `<div class="wheelcol"><div class="steplabel">${label}</div>
+    const wheel=(field,label)=>{const c=wheelCfg(field);return `<div class="wheelcol" data-field="${field}"><div class="steplabel">${label}</div>
       <div class="wheelwrap"><div class="wheelband"></div>
       <div class="wheel" data-field="${field}" onscroll="wheelScroll(this)">`+
       c.vals.map((v,i)=>`<div class="witem${i===c.idx?" sel":""}">${c.fmt(v)}</div>`).join("")+
       `</div></div><div class="wheelpm">
       <button aria-label="minus" onclick="wheelStep('${field}',-1)">−</button>
       <button aria-label="plus" onclick="wheelStep('${field}',1)">+</button></div></div>`};
-    body=seg("sex",[["man",t("man")],["woman",t("woman")]],"two")+
+    body=`<div class="pcard pcard-sex">`+seg("sex",[["man","👨 "+t("man")],["woman","👩 "+t("woman")]],"two p-sex")+`</div>`+
       `<div class="wheels">`+
       wheel("age",t("age"))+
       wheel("weight",t("weight")+" ("+profile.weightUnit+")")+
       wheel("height",t("height")+" ("+(profile.heightUnit==="in"?"ft/in":"cm")+")")+
       `</div>`+
-      seg("weightUnit",[["lb","lb"],["kg","kg"]],"two")+
-      seg("heightUnit",[["in","ft / in"],["cm","cm"]],"two")+
-      `<div class="steplabel">${t("activity")}</div>`+seg("activity",[["low",t("low")],["medium",t("medium")],["high",t("high")]])+
-      `<div class="steplabel">${t("goal")}</div>`+seg("goal",[["lose",t("lose")],["maintain",t("maintain")],["gain",t("gain")]])+
-      `<div class="targetbox" id="targetBox">${t("target")}: ${dailyTarget().toLocaleString()} ${t("cal")}</div><div style="text-align:center;font-weight:900;color:#1d9e6c;margin-top:7px">${t("savedAuto")}</div>`;
+      `<div class="punitrow">`+seg("weightUnit",[["lb","lb"],["kg","kg"]],"two p-wunit")+
+      seg("heightUnit",[["in","ft / in"],["cm","cm"]],"two p-hunit")+`</div>`+
+      `<div class="pcard pcard-act"><div class="steplabel">🏃 ${t("activity")}</div>`+seg("activity",[["low",t("low")],["medium",t("medium")],["high",t("high")]],"p-act")+`</div>`+
+      `<div class="pcard pcard-goal"><div class="steplabel">🎯 ${t("goal")}</div>`+seg("goal",[["lose",t("lose")],["maintain",t("maintain")],["gain",t("gain")]],"p-goal")+`</div>`+
+      `<div class="targetbox" id="targetBox">${t("target")}: ${dailyTarget().toLocaleString()} ${t("cal")}</div><div class="psaved">${t("savedAuto")}</div>`;
   }else if(openSection==="today"){
     const target=dailyTarget(),pct=Math.min(100,Math.round(todayData.total/target*100));
     const fillY=Math.round(120-66*pct/100);
@@ -987,9 +1058,9 @@ function renderPanel(z){
       <div class="bar"><i style="width:${pct}%"></i></div>
       ${todayData.meals.length?`<div class="todaymeals">${todayData.meals.map(m=>`<div class="todaymeal"><span class="tmname">${escapeHtml(m.name||t("earlierToday"))}</span><span class="tmcal">${m.cal.toLocaleString()} ${t("cal")}</span><button type="button" class="tmdel" aria-label="${t("deleteMeal")}" title="${t("deleteMeal")}" onclick="deleteTodayMeal('${m.id}')">✕</button></div>`).join("")}</div>`:""}
       <button class="bigaction${lastSavedId?" undostate":""}" onclick="addToToday()">${lastSavedId?t("savedUndo")+" (−"+lastSavedCal.toLocaleString()+" "+t("cal")+")":t("addToday")+" (+"+z.total+")"}</button>
-      <button class="smallaction" onclick="clearToday()">${t("clearToday")}</button>`;
+      <button type="button" class="smallaction clearbtn${clearedFlash?" cleared":""}" ${(!todayData.meals.length||clearedFlash)?"disabled":""} aria-live="polite" onclick="clearToday()">${clearedFlash?t("cleared"):"🗑 "+t("clearToday")}</button>`;
   }
-  p.className="panel open";
+  p.className="panel open"+(openSection==="profile"?" profilepanel":"");
   p.innerHTML=`<div class="panelhead"><h2>${t(openSection)}</h2><button class="panelx" aria-label="Close" onclick="toggleSection('${openSection}')">✕</button></div>${body}<button class="donebar" onclick="toggleSection('${openSection}')">✓ ${{en:"Done — back to main",tr:"Bitti — ana sayfaya dön",he:"סיום — חזרה לראשי",es:"Listo — volver"}[lang]||"Done — back to main"}</button>`;
   if(openSection==="profile")initWheels();
 }
@@ -1093,9 +1164,15 @@ window.deleteTodayMeal=function(id){
   persistToday();setStatus(t("removed"));render();
 };
 function clearToday(){
+  normalizeToday();
+  if(clearedFlash||!todayData.meals.length)return;
   clearUndoState();
   todayData={date:new Date().toDateString(),total:0,meals:[]};
-  persistToday();render();
+  persistToday();
+  clearedFlash=true;
+  if(clearedTimer)clearTimeout(clearedTimer);
+  clearedTimer=setTimeout(()=>{clearedFlash=false;clearedTimer=null;render();},1900);
+  render();
 }
 function resetMeal(){
   clearUndoState();
